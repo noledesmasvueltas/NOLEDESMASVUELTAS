@@ -24,21 +24,23 @@ a{color:inherit}
 .btn-nav{margin-left:auto;background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 22px;border-radius:10px;border:none;cursor:pointer}
 .btn-nav:hover{filter:brightness(.94)}
 
-/* ---- hero imagen ---- */
-.hero-img{max-width:1400px;margin:8px auto 0;padding:0 2.2vw}
-.hero-img img{width:100%;display:block;border-radius:14px;aspect-ratio:1600/656;object-fit:cover}
-
-/* ---- titular + cta ---- */
-.hero-text{max-width:1400px;margin:0 auto;padding:44px 5vw 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
-.hero-text h1{font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.06;letter-spacing:-.02em;font-weight:700}
-.hero-side p{color:var(--texto);font-size:1.06rem;margin-bottom:26px}
-.cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.btn-main{background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem;padding:14px 28px;border-radius:10px;border:none;cursor:pointer}
+/* ---- hero full-bleed con texto superpuesto ---- */
+.hero{position:relative;width:100%;line-height:0}
+.hero img{width:100%;display:block;aspect-ratio:1600/620;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(245,239,228,.94) 0%,rgba(245,239,228,.8) 40%,rgba(245,239,228,.2) 68%,rgba(245,239,228,0) 100%)}
+.hero-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 6vw}
+.hero-inner{max-width:680px;line-height:1.5}
+.kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--terracota-osc);border:1.5px solid var(--terracota-osc);border-radius:999px;padding:6px 18px;margin-bottom:24px;background:rgba(250,246,238,.75)}
+.hero-inner h1{font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.07;letter-spacing:-.02em;font-weight:700;color:var(--tinta);margin-bottom:20px}
+.hero-inner p{font-size:1.1rem;color:#514738;max-width:470px;margin-bottom:30px}
+.cta-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.btn-main{background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem;padding:15px 32px;border-radius:10px;border:none;cursor:pointer}
 .btn-main:hover{filter:brightness(.94)}
 .link-sec{color:var(--tinta);font-size:1rem;text-decoration:none;border-bottom:1.5px solid var(--terracota-osc);padding-bottom:2px}
 
 /* ---- formulario ---- */
-.form-block{max-width:640px;margin:0 auto;padding:0 5vw 72px;display:none}
+.form-block{max-width:640px;margin:0 auto;padding:56px 5vw 72px;display:none}
 .form-block.visible{display:block}
 .form-card{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:32px}
 .form-card label{display:block;font-size:.88rem;font-weight:600;margin:16px 0 6px}
@@ -57,7 +59,7 @@ a{color:inherit}
 .card h3{font-size:1.02rem;margin-bottom:8px}
 .card p{font-size:.92rem;color:var(--texto)}
 
-.numeros{display:flex;gap:22px;justify-content:flex-start;flex-wrap:wrap}
+.numeros{display:flex;gap:22px;flex-wrap:wrap}
 .numero{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:22px 30px;text-align:center}
 .numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
 .numero span{font-size:.85rem;color:var(--texto)}
@@ -65,8 +67,11 @@ a{color:inherit}
 footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
 
 @media(max-width:800px){
-  .hero-text{grid-template-columns:1fr;gap:24px}
   .nav-links{display:none}
+  .hero img{aspect-ratio:auto;height:560px;object-position:72% center}
+  .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.92) 0%,rgba(245,239,228,.78) 100%)}
+  .hero-overlay{align-items:flex-end;padding-bottom:36px}
+  .hero-inner{max-width:100%}
 }
 </style>
 </head>
@@ -79,20 +84,20 @@ footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid
     <a href="#datos">Datos</a>
     <a href="#despues">Después</a>
   </div>
-  <button class="btn-nav" onclick="document.getElementById('form-block').classList.add('visible');document.getElementById('form-block').scrollIntoView({behavior:'smooth'})">Pedir informe</button>
+  <button class="btn-nav" onclick="mostrarForm()">Pedir informe</button>
 </nav>
 
-<div class="hero-img">
-  <img src="hero-banner.jpg" alt="Estatua clásica de un filósofo en trama de semitonos, en tonos beige y terracota — el pensamiento y la mente">
-</div>
-
-<section class="hero-text">
-  <h1>Sabe exactamente qué buscan<br>los pacientes de tu especialidad</h1>
-  <div class="hero-side">
-    <p>Analizamos las búsquedas reales que la gente hace en Google sobre tu área de psicología: qué preguntan, con qué palabras y qué temas nadie está respondiendo todavía. Te lo enviamos gratis, en un informe claro.</p>
-    <div class="cta-row">
-      <button class="btn-main" onclick="document.getElementById('form-block').classList.add('visible');document.getElementById('form-block').scrollIntoView({behavior:'smooth'})">Pedir mi informe gratis</button>
-      <a class="link-sec" href="#informe">Ver qué contiene</a>
+<section class="hero">
+  <img src="hero-banner.jpg" alt="Cerebro con neuronas en trama de semitonos, en tonos beige y terracota">
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <span class="kicker">DATOS REALES DE BÚSQUEDA · GOOGLE</span>
+      <h1>Sabe exactamente qué buscan los pacientes de tu especialidad</h1>
+      <p>Analizamos las búsquedas reales que la gente hace en Google sobre tu área de psicología: qué preguntan, con qué palabras y qué temas nadie responde todavía.</p>
+      <div class="cta-row">
+        <button class="btn-main" onclick="mostrarForm()">Pedir mi informe gratis</button>
+        <a class="link-sec" href="#informe">Ver qué contiene</a>
+      </div>
     </div>
   </div>
 </section>
@@ -152,6 +157,11 @@ footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid
 <footer>No le des vueltas · análisis de búsquedas en salud mental · hola@noledesvueltas.com</footer>
 
 <script>
+function mostrarForm(){
+  var f=document.getElementById('form-block');
+  f.classList.add('visible');
+  f.scrollIntoView({behavior:'smooth'});
+}
 document.getElementById('form').addEventListener('submit',function(e){
   e.preventDefault();
   // Conectar aquí con el backend/formulario real (Tally, Google Forms o API propia)
