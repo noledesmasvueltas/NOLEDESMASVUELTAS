@@ -78,7 +78,9 @@ a{color:inherit}
 .numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
 .numero span{font-size:.85rem;color:var(--texto)}
 
-footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
+.footer-hero{max-width:1200px;margin:0 auto;padding:34px 5vw 0}
+.footer-hero svg{display:block;width:100%;height:auto}
+footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
 
 @media(max-width:800px){
   .nav-links{display:none}
@@ -166,6 +168,28 @@ footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid
   </div>
 </section>
 
+<div class="footer-hero">
+  <svg viewBox="0 0 1000 220" width="100%" role="img" aria-label="NOLEDESVUELTAS">
+    <defs>
+      <pattern id="halftone-letras" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.1" fill="#c05621"/>
+      </pattern>
+    </defs>
+    <text x="500" y="120" text-anchor="middle" font-family="Handjet,monospace" font-weight="700" font-size="105" letter-spacing="2" fill="url(#halftone-letras)">NOLEDESVUELTAS</text>
+    <g fill="#c05621">
+      <circle cx="60" cy="40" r="4"/><circle cx="95" cy="30" r="2.5"/><circle cx="130" cy="55" r="3"/><circle cx="78" cy="75" r="2"/>
+      <circle cx="905" cy="45" r="4"/><circle cx="870" cy="30" r="2.5"/><circle cx="845" cy="65" r="3"/><circle cx="925" cy="80" r="2"/>
+      <circle cx="500" cy="25" r="2.5"/><circle cx="460" cy="38" r="2"/><circle cx="545" cy="33" r="3"/>
+      <circle cx="180" cy="165" r="2.5"/><circle cx="215" cy="180" r="2"/><circle cx="790" cy="170" r="2.5"/><circle cx="825" cy="155" r="3"/>
+      <circle cx="360" cy="170" r="2"/><circle cx="620" cy="175" r="2.5"/><circle cx="500" cy="185" r="2"/>
+    </g>
+    <g fill="none" stroke="#c05621" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-dasharray="1 7">
+      <path d="M 40,110 C 80,60 150,55 190,95"/>
+      <path d="M 960,110 C 920,60 850,55 810,95"/>
+      <path d="M 330,150 C 400,190 600,190 670,150"/>
+    </g>
+  </svg>
+</div>
 <footer>No le des vueltas · análisis de búsquedas en salud mental · hola@noledesvueltas.com</footer>
 
 <script>
