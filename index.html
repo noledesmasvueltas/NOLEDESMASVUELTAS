@@ -16,9 +16,9 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--tinta
 a{color:inherit}
 
 /* ---- nav ---- */
-.nav{display:flex;align-items:center;gap:32px;padding:22px 5vw;max-width:1400px;margin:0 auto}
-.logo{font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
-.nav-links{display:flex;gap:26px;font-size:.95rem;color:var(--texto)}
+.nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:32px;padding:22px 5vw;max-width:1400px;margin:0 auto;background:transparent}
+.logo{color:var(--tinta);font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:26px;font-size:.95rem;color:#514738}.nav-links a{color:#514738}
 .nav-links a{text-decoration:none}
 .nav-links a:hover{color:var(--tinta)}
 .btn-nav{margin-left:auto;background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 22px;border-radius:10px;border:none;cursor:pointer}
@@ -27,6 +27,8 @@ a{color:inherit}
 /* ---- hero full-bleed con texto superpuesto ---- */
 .hero{position:relative;width:100%;line-height:0}
 .hero img{width:100%;display:block;aspect-ratio:1600/620;object-fit:cover}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(245,239,228,.9) 0%,rgba(245,239,228,0) 22%)}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(90deg,rgba(245,239,228,.94) 0%,rgba(245,239,228,.8) 40%,rgba(245,239,228,.2) 68%,rgba(245,239,228,0) 100%)}
 .hero-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 6vw}
@@ -68,8 +70,9 @@ footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid
 
 @media(max-width:800px){
   .nav-links{display:none}
-  .hero img{aspect-ratio:auto;height:560px;object-position:72% center}
-  .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.92) 0%,rgba(245,239,228,.78) 100%)}
+  .hero img{aspect-ratio:auto;height:600px;object-position:72% center}
+  .hero::before{background:linear-gradient(180deg,rgba(245,239,228,.95) 0%,rgba(245,239,228,.5) 30%)}
+  .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.4) 0%,rgba(245,239,228,.92) 70%,rgba(245,239,228,.95) 100%)}
   .hero-overlay{align-items:flex-end;padding-bottom:36px}
   .hero-inner{max-width:100%}
 }
