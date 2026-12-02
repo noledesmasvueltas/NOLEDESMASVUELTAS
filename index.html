@@ -34,7 +34,7 @@ a{color:inherit}
 
 /* ---- hero full-bleed con texto superpuesto ---- */
 .hero{position:relative;width:100%;line-height:0}
-.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:center center}
+.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:center center;transition:transform .6s cubic-bezier(.2,.6,.3,1);will-change:transform;transform:scale(1.04)}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(245,239,228,.9) 0%,rgba(245,239,228,0) 22%,rgba(245,239,228,0) 55%,rgba(245,239,228,.55) 80%,rgba(245,239,228,1) 100%)}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;
@@ -180,6 +180,23 @@ document.getElementById('form').addEventListener('submit',function(e){
   document.getElementById('form').style.display='none';
   document.getElementById('ok').style.display='block';
 });
+</script>
+<script>
+// parallax suave del hero con el raton
+(function(){
+  if(window.matchMedia('(hover: none)').matches) return;
+  var img=document.querySelector('.hero img');
+  if(!img) return;
+  var tx=0,ty=0;
+  var espera=false;
+  document.addEventListener('mousemove',function(e){
+    if(espera) return; espera=true;
+    setTimeout(function(){ espera=false; },40);
+    var tx=(e.clientX/window.innerWidth-.5)*-18;
+    var ty=(e.clientY/window.innerHeight-.5)*-12;
+    img.style.transform='scale(1.04) translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px)';
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
