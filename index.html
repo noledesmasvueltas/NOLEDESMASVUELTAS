@@ -78,6 +78,14 @@ a{color:inherit}
 .numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
 .numero span{font-size:.85rem;color:var(--texto)}
 
+.footer-zone{position:relative;padding-bottom:8px}
+.footer-zone::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(#cbb392 1.6px,transparent 1.7px),radial-gradient(#cbb392 1.6px,transparent 1.7px);
+  background-size:22px 22px;
+  background-position:0 0,11px 11px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px)}
+.footer-zone>*{position:relative;z-index:1}
 .footer-hero{max-width:1200px;margin:0 auto;padding:34px 5vw 0}
 .footer-hero svg{display:block;width:100%;height:auto}
 footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
@@ -168,6 +176,7 @@ footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px 
   </div>
 </section>
 
+<div class="footer-zone">
 <div class="footer-hero">
   <svg viewBox="0 0 1200 340" width="100%" role="img" aria-label="NOLEDESVUELTAS">
     <defs>
@@ -208,6 +217,7 @@ footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px 
   </svg>
 </div>
 <footer>No le des vueltas · análisis de búsquedas en salud mental · hola@noledesvueltas.com</footer>
+</div>
 
 <script>
 function mostrarForm(){
