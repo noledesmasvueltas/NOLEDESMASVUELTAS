@@ -26,7 +26,7 @@ a{color:inherit}
 
 /* ---- hero full-bleed con texto superpuesto ---- */
 .hero{position:relative;width:100%;line-height:0}
-.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:78% 88%}
+.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:center center}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(245,239,228,.9) 0%,rgba(245,239,228,0) 22%)}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;
@@ -74,7 +74,7 @@ footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid
 
 @media(max-width:800px){
   .nav-links{display:none}
-  .hero img{height:100vh;object-position:78% 88%}
+  .hero img{height:100vh;object-position:center center}
   .hero::before{background:linear-gradient(180deg,rgba(245,239,228,.95) 0%,rgba(245,239,228,.5) 30%)}
   .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.4) 0%,rgba(245,239,228,.92) 70%,rgba(245,239,228,.95) 100%)}
   .hero-overlay{align-items:flex-end;padding-bottom:36px}
