@@ -4,162 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No le des vueltas — Descubre qué busca la gente sobre tu especialidad</title>
-<meta name="description" content="Informe gratuito: las búsquedas reales que hacen los pacientes sobre tu especialidad de psicología y qué está sin cubrir en Google. Sin compromiso.">
+<meta name="description" content="Informe gratuito: las búsquedas reales que hacen los pacientes sobre tu especialidad de psicología y qué está sin cubrir en Google.">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* paleta bitono pastel: LAVANDA + MENTA sobre blanco */
 :root{
-  --lavanda:#f0e7d8; --lavanda-osc:#d9c9ac; --menta:#e6d3bd; --menta-osc:#c9a87c;
-  --tinta:#5a4f3f; --borde:#e8e0d2; --fondo:#f5efe4;
-  --px:8px; /* unidad de píxel (rejilla ~256 en pantallas pequeñas) */
+  --beige:#f5efe4; --beige-claro:#faf6ee; --terracota:#c9a87c; --terracota-osc:#a8845a;
+  --tinta:#2b241a; --texto:#6b6152;
 }
 *{box-sizing:border-box;margin:0}
-body{
-  font-family:'Pixelify Sans','Courier New',monospace;
-  color:var(--tinta); background:var(--fondo); line-height:1.65;
-  background-image:
-    linear-gradient(var(--borde) 1px, transparent 1px),
-    linear-gradient(90deg, var(--borde) 1px, transparent 1px);
-  background-size:32px 32px; /* rejilla sutil de fondo */
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--tinta);background:var(--beige);line-height:1.55}
+a{color:inherit}
+
+/* ---- nav ---- */
+.nav{display:flex;align-items:center;gap:32px;padding:22px 5vw;max-width:1400px;margin:0 auto}
+.logo{font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.nav-links{display:flex;gap:26px;font-size:.95rem;color:var(--texto)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--tinta)}
+.btn-nav{margin-left:auto;background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 22px;border-radius:10px;border:none;cursor:pointer}
+.btn-nav:hover{filter:brightness(.94)}
+
+/* ---- hero imagen ---- */
+.hero-img{max-width:1400px;margin:8px auto 0;padding:0 2.2vw}
+.hero-img img{width:100%;display:block;border-radius:14px}
+
+/* ---- titular + cta ---- */
+.hero-text{max-width:1400px;margin:0 auto;padding:44px 5vw 64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.hero-text h1{font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.06;letter-spacing:-.02em;font-weight:700}
+.hero-side p{color:var(--texto);font-size:1.06rem;margin-bottom:26px}
+.cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn-main{background:var(--terracota-osc);color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem;padding:14px 28px;border-radius:10px;border:none;cursor:pointer}
+.btn-main:hover{filter:brightness(.94)}
+.link-sec{color:var(--tinta);font-size:1rem;text-decoration:none;border-bottom:1.5px solid var(--terracota-osc);padding-bottom:2px}
+
+/* ---- formulario ---- */
+.form-block{max-width:640px;margin:0 auto;padding:0 5vw 72px;display:none}
+.form-block.visible{display:block}
+.form-card{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:32px}
+.form-card label{display:block;font-size:.88rem;font-weight:600;margin:16px 0 6px}
+.form-card input,.form-card select{width:100%;padding:12px 14px;border:1.5px solid #d8ccb4;border-radius:10px;font:inherit;background:#fff}
+.form-card input:focus,.form-card select:focus{outline:none;border-color:var(--terracota-osc)}
+.form-card .btn-main{width:100%;margin-top:22px}
+.micro{font-size:.8rem;color:var(--texto);margin-top:12px;text-align:center}
+#ok{display:none;background:#eef5e9;border:1.5px solid #c4d6b4;border-radius:12px;padding:20px;text-align:center;font-weight:600;color:#4d6640}
+
+/* ---- secciones ---- */
+.seccion{max-width:1400px;margin:0 auto;padding:56px 5vw;border-top:1px solid #e3d9c6}
+.seccion h2{font-size:1.7rem;letter-spacing:-.01em;margin-bottom:6px}
+.seccion .lead{color:var(--texto);max-width:520px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:24px}
+.card h3{font-size:1.02rem;margin-bottom:8px}
+.card p{font-size:.92rem;color:var(--texto)}
+
+.numeros{display:flex;gap:22px;justify-content:flex-start;flex-wrap:wrap}
+.numero{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:22px 30px;text-align:center}
+.numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
+.numero span{font-size:.85rem;color:var(--texto)}
+
+footer{padding:30px 5vw;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
+
+@media(max-width:800px){
+  .hero-text{grid-template-columns:1fr;gap:24px}
+  .nav-links{display:none}
 }
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-
-/* cajas estilo pixel: borde escalonado con sombras */
-.pixel-box{
-  background:#faf6ee;border:3px solid var(--tinta);border-radius:0;
-  box-shadow:
-    0 0 0 3px #fff,
-    calc(var(--px)) var(--px) 0 0 var(--lavanda),
-    calc(var(--px)*2) calc(var(--px)*2) 0 0 var(--menta);
-  margin-bottom:calc(var(--px)*3);
-}
-
-header{padding:20px 0;border-bottom:3px solid var(--tinta);background:#faf6ee}
-header .wrap{display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--tinta)}
-.logo .cuadrado{display:inline-block;width:14px;height:14px;background:var(--lavanda-osc);margin-right:8px;box-shadow:4px 4px 0 var(--menta-osc)}
-.tagline{font-size:.75rem;color:#9a92b5}
-
-.hero{padding:56px 0 40px;text-align:center}
-.hero h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.25;max-width:720px;margin:0 auto 18px}
-.hero h1 b{background:var(--lavanda);padding:0 8px;box-shadow:4px 4px 0 var(--menta)}
-.hero p.sub{color:var(--texto,#6b6488);font-size:1.05rem;max-width:600px;margin:0 auto 30px}
-
-.dato{display:inline-block;background:var(--menta);border:2px solid var(--tinta);font-weight:700;font-size:.8rem;padding:6px 16px;margin-bottom:20px;box-shadow:4px 4px 0 var(--lavanda-osc)}
-
-.form-card{max-width:520px;margin:0 auto;padding:28px;text-align:left}
-.form-card label{display:block;font-size:.85rem;font-weight:700;margin:14px 0 6px}
-.form-card input,.form-card select{
-  width:100%;padding:11px 14px;border:3px solid var(--tinta);border-radius:0;
-  font:inherit;background:#faf6ee;image-rendering:pixelated;
-}
-.form-card input:focus,.form-card select:focus{outline:none;box-shadow:4px 4px 0 var(--lavanda-osc)}
-.btn{
-  display:block;width:100%;margin-top:22px;padding:15px;border:3px solid var(--tinta);
-  background:var(--menta-osc);color:#2e4d3e;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
-  box-shadow:6px 6px 0 var(--lavanda-osc);transition:transform .05s;
-}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--lavanda-osc)}
-.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--lavanda-osc)}
-.micro{font-size:.75rem;color:#9a92b5;margin-top:12px;text-align:center}
-
-.seccion{padding:48px 0;border-top:3px solid var(--tinta);background:#faf6ee}
-.seccion h2{text-align:center;font-size:1.5rem;margin-bottom:10px}
-.seccion p.lead{text-align:center;color:#6b6488;max-width:560px;margin:0 auto 30px;font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{padding:22px;background:#faf6ee;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--lavanda)}
-.card:nth-child(2){box-shadow:6px 6px 0 var(--menta)}
-.card:nth-child(3){box-shadow:6px 6px 0 var(--lavanda-osc)}
-.card h3{font-size:1rem;margin-bottom:8px}
-.card p{font-size:.88rem;color:#6b6488}
-
-.numeros{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;text-align:center}
-.numero{padding:18px 24px;border:3px solid var(--tinta);background:#faf6ee;box-shadow:6px 6px 0 var(--menta)}
-.numero b{display:block;font-size:2rem;color:#7a6cc9}
-.numero span{font-size:.8rem;color:#6b6488}
-
-footer{padding:26px 0;color:#9a92b5;font-size:.78rem;text-align:center;border-top:3px solid var(--tinta);background:#faf6ee}
-#ok{display:none;background:var(--menta);border:3px solid var(--tinta);padding:20px;text-align:center;font-weight:700;box-shadow:6px 6px 0 var(--lavanda-osc)}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="/"><span class="cuadrado"></span>No le des vueltas</a>
-    <span class="tagline">para profesionales de la psicología</span>
+<nav class="nav">
+  <a class="logo" href="/">No le des vueltas</a>
+  <div class="nav-links">
+    <a href="#informe">El informe</a>
+    <a href="#datos">Datos</a>
+    <a href="#despues">Después</a>
   </div>
-</header>
+  <button class="btn-nav" onclick="document.getElementById('form-block').classList.add('visible');document.getElementById('form-block').scrollIntoView({behavior:'smooth'})">Pedir informe</button>
+</nav>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="dato">DATOS REALES DE BÚSQUEDA · GOOGLE</span>
-    <h1>¿Sabes qué buscan exactamente los pacientes sobre <b>tu especialidad</b>? Nosotros sí.</h1>
-    <p class="sub">Te enviamos gratis un informe con las búsquedas reales que la gente hace en Google sobre tu área de psicología — y qué temas nadie está respondiendo todavía.</p>
+<div class="hero-img">
+  <img src="/hero.png" alt="Estatua clásica de un filósofo en trama de semitonos, en tonos beige y terracota — el pensamiento y la mente">
+</div>
 
-    <div class="form-card pixel-box">
-      <form id="form">
-        <label for="f-email">Tu email profesional</label>
-        <input type="email" id="f-email" placeholder="tu@correo.com" required>
-        <label for="f-nicho">Tu especialidad</label>
-        <select id="f-nicho" required>
-          <option value="">Elige tu especialidad…</option>
-          <option>Ansiedad y estrés</option>
-          <option>Fobias específicas</option>
-          <option>Terapia de pareja</option>
-          <option>Psicología infantil y adolescente</option>
-          <option>Depresión y ánimo</option>
-          <option>Duelo y pérdidas</option>
-          <option>Otra</option>
-        </select>
-        <button class="btn" type="submit">Enviarme el informe gratis</button>
-        <p class="micro">Gratis y sin compromiso. Un email, nada más. Baja cuando quieras.</p>
-      </form>
-      <div id="ok">¡LISTO! Revisa tu email en 24-48 h con tu informe de búsquedas.</div>
+<section class="hero-text">
+  <h1>Sabe exactamente qué buscan<br>los pacientes de tu especialidad</h1>
+  <div class="hero-side">
+    <p>Analizamos las búsquedas reales que la gente hace en Google sobre tu área de psicología: qué preguntan, con qué palabras y qué temas nadie está respondiendo todavía. Te lo enviamos gratis, en un informe claro.</p>
+    <div class="cta-row">
+      <button class="btn-main" onclick="document.getElementById('form-block').classList.add('visible');document.getElementById('form-block').scrollIntoView({behavior:'smooth'})">Pedir mi informe gratis</button>
+      <a class="link-sec" href="#informe">Ver qué contiene</a>
     </div>
   </div>
 </section>
 
-<section class="seccion">
-  <div class="wrap">
-    <h2>Qué contiene tu informe</h2>
-    <p class="lead">Análisis real de datos de búsqueda, no opinión genérica de marketing.</p>
-    <div class="grid">
-      <div class="card"><h3>Búsquedas reales</h3><p>Los términos exactos que escriben los pacientes sobre tu especialidad, ordenados por volumen.</p></div>
-      <div class="card"><h3>Dificultad real</h3><p>Cuáles puede posicionar una consulta pequeña y cuáles están tomadas por plataformas grandes.</p></div>
-      <div class="card"><h3>Huecos sin cubrir</h3><p>Los temas que la gente busca y nadie responde bien — ahí está tu oportunidad.</p></div>
-    </div>
+<div class="form-block" id="form-block">
+  <div class="form-card">
+    <form id="form">
+      <label for="f-email">Tu email profesional</label>
+      <input type="email" id="f-email" placeholder="tu@correo.com" required>
+      <label for="f-nicho">Tu especialidad</label>
+      <select id="f-nicho" required>
+        <option value="">Elige tu especialidad…</option>
+        <option>Ansiedad y estrés</option>
+        <option>Fobias específicas</option>
+        <option>Terapia de pareja</option>
+        <option>Psicología infantil y adolescente</option>
+        <option>Depresión y ánimo</option>
+        <option>Duelo y pérdidas</option>
+        <option>Otra</option>
+      </select>
+      <button class="btn-main" type="submit">Enviarme el informe gratis</button>
+      <p class="micro">Gratis y sin compromiso. Un email, nada más.</p>
+    </form>
+    <div id="ok">Listo. Revisa tu email en 24-48 h con tu informe de búsquedas.</div>
+  </div>
+</div>
+
+<section class="seccion" id="informe">
+  <h2>Qué contiene tu informe</h2>
+  <p class="lead">Análisis real de datos de búsqueda, no opinión genérica de marketing.</p>
+  <div class="grid">
+    <div class="card"><h3>Búsquedas reales</h3><p>Los términos exactos que escriben los pacientes sobre tu especialidad, ordenados por volumen.</p></div>
+    <div class="card"><h3>Dificultad real</h3><p>Cuáles puede posicionar una consulta pequeña y cuáles están tomadas por plataformas grandes.</p></div>
+    <div class="card"><h3>Huecos sin cubrir</h3><p>Los temas que la gente busca y nadie responde bien — ahí está tu oportunidad.</p></div>
   </div>
 </section>
 
-<section class="seccion">
-  <div class="wrap">
-    <h2>Los números que ya conocemos</h2>
-    <p class="lead">Ejemplo real de análisis preliminar en un subnicho concreto (fobias específicas).</p>
-    <div class="numeros">
-      <div class="numero"><b>6.600</b><span>búsquedas/mes en un solo subnicho</span></div>
-      <div class="numero"><b>50+</b><span>términos con baja competencia</span></div>
-      <div class="numero"><b>0 €</b><span>coste del informe para ti</span></div>
-    </div>
+<section class="seccion" id="datos">
+  <h2>Los números que ya conocemos</h2>
+  <p class="lead">Ejemplo real de análisis preliminar en un subnicho concreto (fobias específicas).</p>
+  <div class="numeros">
+    <div class="numero"><b>6.600</b><span>búsquedas/mes en un solo subnicho</span></div>
+    <div class="numero"><b>50+</b><span>términos con baja competencia</span></div>
+    <div class="numero"><b>0 €</b><span>coste del informe para ti</span></div>
   </div>
 </section>
 
-<section class="seccion">
-  <div class="wrap">
-    <h2>¿Y después del informe?</h2>
-    <p class="lead">Si los datos te interesan, existen vías para que esas búsquedas acaben en tu consulta. Si no, el informe es tuyo y punto.</p>
-    <div class="grid">
-      <div class="card"><h3>Contenido con tu firma</h3><p>Artículos escritos sobre los temas que posicionan, revisados y firmados por ti como profesional.</p></div>
-      <div class="card"><h3>Contactos directos</h3><p>Cada artículo termina en una primera consulta gratuita — los contactos llegan a ti.</p></div>
-    </div>
+<section class="seccion" id="despues">
+  <h2>¿Y después del informe?</h2>
+  <p class="lead">Si los datos te interesan, existen vías para que esas búsquedas acaben en tu consulta. Si no, el informe es tuyo y punto.</p>
+  <div class="grid">
+    <div class="card"><h3>Contenido con tu firma</h3><p>Artículos escritos sobre los temas que posicionan, revisados y firmados por ti como profesional.</p></div>
+    <div class="card"><h3>Contactos directos</h3><p>Cada artículo termina en una primera consulta gratuita — los contactos llegan a ti.</p></div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">No le des vueltas · análisis de búsquedas en salud mental · contacto: hola@noledesvueltas.com</div>
-</footer>
+<footer>No le des vueltas · análisis de búsquedas en salud mental · hola@noledesvueltas.com</footer>
 
 <script>
 document.getElementById('form').addEventListener('submit',function(e){
