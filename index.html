@@ -78,27 +78,24 @@ a{color:inherit}
 .numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
 .numero span{font-size:.85rem;color:var(--texto)}
 
-.footer-zone{position:relative;margin-top:-18px;padding-bottom:0;background:linear-gradient(180deg,rgba(43,36,26,0) 0%,rgba(43,36,26,.9) 340px,#241d14 100%)}
-.footer-zone::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(#cbb392 1.6px,transparent 1.7px),radial-gradient(#cbb392 1.6px,transparent 1.7px);
-  background-size:22px 22px;
-  background-position:0 0,11px 11px;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px);
-  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px)}
-.footer-zone>*{position:relative;z-index:1}
-.footer-cols{max-width:1200px;margin:0 auto;padding:26px 5vw 10px;display:flex;gap:40px;flex-wrap:wrap}
-.fc-marca{flex:1 1 260px;max-width:300px}
-.fc-logo{font-weight:700;font-size:1.25rem;color:#f5efe4;margin-bottom:10px}
-.fc-marca p{font-size:1rem;color:#e8dfd0;margin-bottom:12px}
-.fc-mail{font-size:1rem;color:#e8a06a;text-decoration:none;font-weight:600}
-.fc-col{flex:0 1 170px;display:flex;flex-direction:column;gap:8px}
-.fc-col h4{font-size:.8rem;letter-spacing:.12em;color:#c9a06a;margin-bottom:4px}
-.fc-col a{font-size:1rem;color:#e8dfd0;text-decoration:none}
-.fc-col a:hover{color:#fff}
-.footer-base{max-width:1200px;margin:6px auto 0;padding:14px 5vw 20px;border-top:1px solid rgba(245,239,228,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.85rem;letter-spacing:.06em;color:#d8cdbb}
-.footer-base a{color:#d8cdbb;text-decoration:none}
-.footer-base a:hover{color:#fff}
-.legal-links a:hover{color:var(--tinta)}
+.footer-zone{position:relative;margin-top:0;padding-bottom:0;background:#241d14;
+  background-image:radial-gradient(rgba(232,179,106,.16) 1.3px,transparent 1.4px);
+  background-size:18px 18px}
+.fz-inner{max-width:1200px;margin:0 auto;padding:44px 5vw 0}
+.fz-word{display:block;width:min(560px,60%);margin:0 auto 8px;opacity:.9}
+.fz-cols{display:flex;flex-wrap:wrap;gap:40px;padding:26px 0 30px;border-top:1px solid rgba(245,239,228,.12)}
+.fz-marca{flex:1 1 280px;max-width:320px}
+.fz-logo{font-family:'Handjet',monospace;font-weight:700;font-size:1.6rem;color:#f5efe4;margin-bottom:10px;letter-spacing:.02em}
+.fz-marca p{font-size:1rem;line-height:1.6;color:#cfc3ae;margin-bottom:14px}
+.fz-mail{font-size:1rem;color:#e8a06a;text-decoration:none;font-weight:600}
+.fz-mail:hover{color:#ffc088}
+.fz-col{flex:0 1 180px;display:flex;flex-direction:column;gap:10px}
+.fz-col h4{font-size:.8rem;letter-spacing:.14em;color:#eec084;margin:0 0 4px;font-weight:700}
+.fz-col a{font-size:1rem;color:#e6dcc8;text-decoration:none}
+.fz-col a:hover{color:#fff}
+.fz-base{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 26px;border-top:1px solid rgba(245,239,228,.12);font-size:.85rem;letter-spacing:.08em;color:#a89880}
+.fz-base a{color:#cfc3ae;text-decoration:none}
+.fz-base a:hover{color:#fff}
 .banner-cookies{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 5vw;background:rgba(43,36,26,.95);color:#f5efe4;font-size:.9rem}
 .banner-cookies a{color:#e8b48a;text-decoration:underline}
 .banner-cookies button{background:var(--terracota-osc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-family:inherit;font-weight:600;cursor:pointer}
@@ -108,7 +105,7 @@ a{color:inherit}
 .modal-legal h3{font-size:1.3rem;margin-bottom:14px;color:var(--tinta)}
 .modal-legal p{margin-bottom:10px}
 .modal-legal .cerrar{margin-top:14px;background:var(--terracota-osc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-family:inherit;cursor:pointer}
-.footer-hero{max-width:1200px;margin:0 auto;padding:10px 5vw 0}
+.footer-hero{width:100%;margin:0;padding:6px 0 0}
 .footer-hero svg{display:block;width:100%;height:auto}
 footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
 
@@ -199,78 +196,46 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
 </section>
 
 <div class="footer-zone">
-<div class="footer-hero">
-  <svg viewBox="0 0 1200 340" width="100%" role="img" aria-label="NOLEDESVUELTAS">
-    <defs>
-      <pattern id="halftone-letras" width="5" height="5" patternUnits="userSpaceOnUse">
-        <circle cx="2.5" cy="2.5" r="1.5" fill="#8f6a44"/>
-      </pattern>
-      <pattern id="halftone-diag" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx="3" cy="3" r="1.2" fill="#5f4225"/>
-      </pattern>
-      <linearGradient id="cara3d" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#9a6a3e"/>
-        <stop offset="1" stop-color="#6f4a26"/>
-      </linearGradient>
-      <filter id="sombra3d" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#2b241a" flood-opacity=".18"/>
-      </filter>
-    </defs>
-    <g transform="translate(600,150) skewX(-7) scale(1,1.15) translate(-600,-150)" filter="url(#sombra3d)">
-      <g font-family="Handjet,monospace" font-weight="700" font-size="200" letter-spacing="3" text-anchor="middle" x="600" y="170">
-        <text transform="translate(14,20)" fill="url(#halftone-diag)" x="600" y="170">NOLEDESVUELTAS</text>
-        <text transform="translate(9,13)" fill="#7a5228" opacity=".9" x="600" y="170">NOLEDESVUELTAS</text>
-        <text transform="translate(5,7)" fill="#8a5e32" x="600" y="170">NOLEDESVUELTAS</text>
-        <text fill="url(#cara3d)" opacity=".25" x="600" y="170">NOLEDESVUELTAS</text>
-        <text fill="url(#halftone-letras)" x="600" y="170">NOLEDESVUELTAS</text>
-      </g>
-    </g>
-    <g fill="#c05621">
-      <circle cx="55" cy="70" r="5"/><circle cx="105" cy="50" r="3"/><circle cx="150" cy="95" r="4"/><circle cx="85" cy="130" r="2.5"/><circle cx="180" cy="60" r="2"/>
-      <circle cx="1125" cy="75" r="5"/><circle cx="1075" cy="52" r="3"/><circle cx="1040" cy="100" r="4"/><circle cx="1100" cy="135" r="2.5"/><circle cx="1015" cy="62" r="2"/>
-      <circle cx="600" cy="45" r="3"/><circle cx="545" cy="60" r="2"/><circle cx="660" cy="52" r="2.5"/>
-      <circle cx="300" cy="280" r="3"/><circle cx="345" cy="300" r="2"/><circle cx="890" cy="285" r="3"/><circle cx="930" cy="265" r="2"/>
-    </g>
-    <g fill="none" stroke="#c05621" stroke-width="2" opacity=".5" stroke-linecap="round" stroke-dasharray="2 9">
-      <path d="M 40,190 C 90,120 200,110 260,170"/>
-      <path d="M 1160,190 C 1110,120 1000,110 940,170"/>
-      <path d="M 380,300 C 480,345 720,345 820,300"/>
-    </g>
-  </svg>
-</div>
-
-<div class="footer-cols">
-  <div class="fc-marca">
-    <div class="fc-logo">No le des vueltas</div>
-    <p>Análisis reales de búsquedas de psicología en Google: qué preguntan los pacientes y qué temas nadie responde todavía.</p>
-    <a class="fc-mail" href="mailto:hola@noledesvueltas.com">hola@noledesvueltas.com</a>
-  </div>
-  <div class="fc-col">
-    <h4>EL INFORME</h4>
-    <a href="#informe">Qué contiene</a>
-    <a href="#numeros">Los números</a>
-    <a href="#despues">¿Y después?</a>
-  </div>
-  <div class="fc-col">
-    <h4>ESPECIALIDADES</h4>
-    <a href="#">Ansiedad</a>
-    <a href="#">Fobias</a>
-    <a href="#">Pareja</a>
-    <a href="#">Infancia</a>
-  </div>
-  <div class="fc-col">
-    <h4>LEGAL</h4>
-    <a href="#" onclick="abrirLegal('aviso');return false">Aviso legal</a>
-    <a href="#" onclick="abrirLegal('privacidad');return false">Privacidad</a>
-    <a href="#" onclick="abrirLegal('cookies');return false">Cookies</a>
+  <div class="fz-inner">
+    <svg class="fz-word" viewBox="0 0 1200 150" role="img" aria-label="NOLEDESVUELTAS">
+      <defs>
+        <pattern id="halftone-letras" width="5" height="5" patternUnits="userSpaceOnUse">
+          <circle cx="2.5" cy="2.5" r="1.5" fill="#e6d3b3"/>
+        </pattern>
+      </defs>
+      <text x="600" y="112" text-anchor="middle" font-family="Handjet,monospace" font-weight="700" font-size="120" letter-spacing="2" fill="url(#halftone-letras)" textLength="1160" lengthAdjust="spacingAndGlyphs">NOLEDESVUELTAS</text>
+    </svg>
+    <div class="fz-cols">
+      <div class="fz-marca">
+        <div class="fz-logo">No le des vueltas</div>
+        <p>Análisis reales de búsquedas de psicología en Google: qué preguntan los pacientes y qué temas nadie responde todavía.</p>
+        <a class="fz-mail" href="mailto:hola@noledesvueltas.com">hola@noledesvueltas.com</a>
+      </div>
+      <div class="fz-col">
+        <h4>EL INFORME</h4>
+        <a href="#informe">Qué contiene</a>
+        <a href="#numeros">Los números</a>
+        <a href="#despues">¿Y después?</a>
+      </div>
+      <div class="fz-col">
+        <h4>ESPECIALIDADES</h4>
+        <a href="#">Ansiedad</a>
+        <a href="#">Fobias</a>
+        <a href="#">Pareja</a>
+        <a href="#">Infancia</a>
+      </div>
+      <div class="fz-col">
+        <h4>LEGAL</h4>
+        <a href="#" onclick="abrirLegal('aviso');return false">Aviso legal</a>
+        <a href="#" onclick="abrirLegal('privacidad');return false">Privacidad</a>
+        <a href="#" onclick="abrirLegal('cookies');return false">Cookies</a>
+      </div>
+    </div>
+    <div class="fz-base">© 2026 NOLEDESVUELTAS
+      <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('cookies');return false">TERMS</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
+    </div>
   </div>
 </div>
-<div class="footer-base">© 2026 NOLEDESVUELTAS
-  <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('cookies');return false">TERMS</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
-</div>
-</div>
-
-
 <div class="banner-cookies" id="bannerCookies">Este sitio utiliza cookies analíticas para mejorar tu experiencia. · <a href="#" onclick="abrirLegal('cookies');return false">Más información</a> <button onclick="aceptarCookies()">Aceptar</button></div>
 <div class="modal-legal" id="modalLegal" onclick="if(event.target===this)cerrarLegal()">
   <div class="caja">
