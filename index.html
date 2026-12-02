@@ -14,10 +14,13 @@
   --tinta:#2b241a; --texto:#6b6152;
 }
 *{box-sizing:border-box;margin:0}
-body{font-family:'Pixelify Sans','Courier New',monospace;color:var(--tinta);background:var(--beige);line-height:1.6;
+body{font-family:'Pixelify Sans','Courier New',monospace;color:var(--tinta);background:var(--beige);line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(#c8b18a 1.6px,transparent 1.7px),radial-gradient(#c8b18a 1.6px,transparent 1.7px);
   background-size:22px 22px;
-  background-position:0 0,11px 11px}
+  background-position:0 0,11px 11px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.85) 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.85) 100%)}
 a{color:inherit}
 
 /* ---- nav ---- */
