@@ -78,7 +78,7 @@ a{color:inherit}
 .numero b{display:block;font-size:2rem;color:var(--terracota-osc);letter-spacing:-.02em}
 .numero span{font-size:.85rem;color:var(--texto)}
 
-.footer-zone{position:relative;padding-bottom:8px}
+.footer-zone{position:relative;margin-top:-18px;padding-bottom:0}
 .footer-zone::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background-image:radial-gradient(#cbb392 1.6px,transparent 1.7px),radial-gradient(#cbb392 1.6px,transparent 1.7px);
   background-size:22px 22px;
@@ -86,9 +86,31 @@ a{color:inherit}
   -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px);
   mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 110px,rgba(0,0,0,1) 220px)}
 .footer-zone>*{position:relative;z-index:1}
-.footer-hero{max-width:1200px;margin:0 auto;padding:34px 5vw 0}
+.footer-cols{max-width:1200px;margin:0 auto;padding:26px 5vw 10px;display:flex;gap:40px;flex-wrap:wrap}
+.fc-marca{flex:1 1 260px;max-width:300px}
+.fc-logo{font-weight:700;font-size:1.15rem;color:var(--tinta);margin-bottom:10px}
+.fc-marca p{font-size:.85rem;color:var(--texto);margin-bottom:12px}
+.fc-mail{font-size:.85rem;color:var(--terracota-osc);text-decoration:none;font-weight:600}
+.fc-col{flex:0 1 170px;display:flex;flex-direction:column;gap:8px}
+.fc-col h4{font-size:.75rem;letter-spacing:.12em;color:var(--tinta);margin-bottom:4px}
+.fc-col a{font-size:.9rem;color:var(--texto);text-decoration:none}
+.fc-col a:hover{color:var(--tinta)}
+.footer-base{max-width:1200px;margin:6px auto 0;padding:12px 5vw 18px;border-top:1px solid rgba(43,36,26,.15);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;letter-spacing:.06em;color:var(--texto)}
+.footer-base a{color:var(--texto);text-decoration:none}
+.footer-base a:hover{color:var(--tinta)}
+.legal-links a:hover{color:var(--tinta)}
+.banner-cookies{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 5vw;background:rgba(43,36,26,.95);color:#f5efe4;font-size:.9rem}
+.banner-cookies a{color:#e8b48a;text-decoration:underline}
+.banner-cookies button{background:var(--terracota-osc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-family:inherit;font-weight:600;cursor:pointer}
+.modal-legal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(43,36,26,.5)}
+.modal-legal.abierto{display:flex}
+.modal-legal .caja{background:#faf6ee;color:var(--tinta);max-width:640px;max-height:80vh;overflow:auto;border-radius:14px;padding:30px 34px;font-size:.92rem;line-height:1.6;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-legal h3{font-size:1.3rem;margin-bottom:14px;color:var(--tinta)}
+.modal-legal p{margin-bottom:10px}
+.modal-legal .cerrar{margin-top:14px;background:var(--terracota-osc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-family:inherit;cursor:pointer}
+.footer-hero{max-width:1200px;margin:0 auto;padding:10px 5vw 0}
 .footer-hero svg{display:block;width:100%;height:auto}
-footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
+footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
 
 @media(max-width:800px){
   .nav-links{display:none}
@@ -181,14 +203,14 @@ footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px 
   <svg viewBox="0 0 1200 340" width="100%" role="img" aria-label="NOLEDESVUELTAS">
     <defs>
       <pattern id="halftone-letras" width="5" height="5" patternUnits="userSpaceOnUse">
-        <circle cx="2.5" cy="2.5" r="1.5" fill="#a97b4e"/>
+        <circle cx="2.5" cy="2.5" r="1.5" fill="#8f6a44"/>
       </pattern>
       <pattern id="halftone-diag" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <circle cx="3" cy="3" r="1.2" fill="#8a3a10"/>
+        <circle cx="3" cy="3" r="1.2" fill="#5f4225"/>
       </pattern>
       <linearGradient id="cara3d" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f0873c"/>
-        <stop offset="1" stop-color="#c94f08"/>
+        <stop offset="0" stop-color="#9a6a3e"/>
+        <stop offset="1" stop-color="#6f4a26"/>
       </linearGradient>
       <filter id="sombra3d" x="-20%" y="-20%" width="140%" height="140%">
         <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#2b241a" flood-opacity=".18"/>
@@ -197,8 +219,8 @@ footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px 
     <g transform="translate(600,150) skewX(-7) scale(1,1.15) translate(-600,-150)" filter="url(#sombra3d)">
       <g font-family="Handjet,monospace" font-weight="700" font-size="200" letter-spacing="3" text-anchor="middle" x="600" y="170">
         <text transform="translate(14,20)" fill="url(#halftone-diag)" x="600" y="170">NOLEDESVUELTAS</text>
-        <text transform="translate(9,13)" fill="#a8480e" opacity=".9" x="600" y="170">NOLEDESVUELTAS</text>
-        <text transform="translate(5,7)" fill="#c9540a" x="600" y="170">NOLEDESVUELTAS</text>
+        <text transform="translate(9,13)" fill="#7a5228" opacity=".9" x="600" y="170">NOLEDESVUELTAS</text>
+        <text transform="translate(5,7)" fill="#8a5e32" x="600" y="170">NOLEDESVUELTAS</text>
         <text fill="url(#cara3d)" opacity=".25" x="600" y="170">NOLEDESVUELTAS</text>
         <text fill="url(#halftone-letras)" x="600" y="170">NOLEDESVUELTAS</text>
       </g>
@@ -216,9 +238,58 @@ footer{padding:18px 5vw 30px;color:var(--texto);font-size:.85rem;border-top:1px 
     </g>
   </svg>
 </div>
-<footer>No le des vueltas · análisis de búsquedas en salud mental · hola@noledesvueltas.com</footer>
+
+<div class="footer-cols">
+  <div class="fc-marca">
+    <div class="fc-logo">No le des vueltas</div>
+    <p>Análisis reales de búsquedas de psicología en Google: qué preguntan los pacientes y qué temas nadie responde todavía.</p>
+    <a class="fc-mail" href="mailto:hola@noledesvueltas.com">hola@noledesvueltas.com</a>
+  </div>
+  <div class="fc-col">
+    <h4>EL INFORME</h4>
+    <a href="#informe">Qué contiene</a>
+    <a href="#numeros">Los números</a>
+    <a href="#despues">¿Y después?</a>
+  </div>
+  <div class="fc-col">
+    <h4>ESPECIALIDADES</h4>
+    <a href="#">Ansiedad</a>
+    <a href="#">Fobias</a>
+    <a href="#">Pareja</a>
+    <a href="#">Infancia</a>
+  </div>
+  <div class="fc-col">
+    <h4>LEGAL</h4>
+    <a href="#" onclick="abrirLegal('aviso');return false">Aviso legal</a>
+    <a href="#" onclick="abrirLegal('privacidad');return false">Privacidad</a>
+    <a href="#" onclick="abrirLegal('cookies');return false">Cookies</a>
+  </div>
+</div>
+<div class="footer-base">© 2026 NOLEDESVUELTAS
+  <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('cookies');return false">TERMS</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
+</div>
 </div>
 
+
+<div class="banner-cookies" id="bannerCookies">Este sitio utiliza cookies analíticas para mejorar tu experiencia. · <a href="#" onclick="abrirLegal('cookies');return false">Más información</a> <button onclick="aceptarCookies()">Aceptar</button></div>
+<div class="modal-legal" id="modalLegal" onclick="if(event.target===this)cerrarLegal()">
+  <div class="caja">
+    <h3 id="legalTitulo"></h3>
+    <div id="legalTexto"></div>
+    <button class="cerrar" onclick="cerrarLegal()">Cerrar</button>
+  </div>
+</div>
+<script>
+var LEGAL={
+ aviso:{t:'Aviso legal',x:'<p><strong>Titular:</strong> No le des vueltas · análisis de búsquedas en salud mental.</p><p><strong>Contacto:</strong> hola@noledesvueltas.com.</p><p>El contenido de este sitio tiene carácter informativo y no sustituye la consulta con profesionales de la salud mental.</p>'},
+ privacidad:{t:'Política de privacidad',x:'<p>Los datos que envíes por el formulario (nombre y email) se utilizan únicamente para enviarte el informe solicitado.</p><p>No se ceden a terceros con fines comerciales. Puedes solicitar su eliminación escribiendo a hola@noledesvueltas.com.</p>'},
+ cookies:{t:'Política de cookies',x:'<p>Este sitio utiliza cookies analíticas para conocer de forma agregada cómo se usa la página y mejorarla.</p><p>No utilizamos cookies publicitarias ni de seguimiento de terceros con fines comerciales.</p>'}
+};
+function abrirLegal(k){var d=LEGAL[k];document.getElementById('legalTitulo').textContent=d.t;document.getElementById('legalTexto').innerHTML=d.x;document.getElementById('modalLegal').classList.add('abierto');}
+function cerrarLegal(){document.getElementById('modalLegal').classList.remove('abierto');}
+function aceptarCookies(){var b=document.getElementById('bannerCookies');b.style.display='none';try{localStorage.setItem('cookiesOk','1')}catch(e){}}
+(function(){try{if(localStorage.getItem('cookiesOk')==='1'){document.getElementById('bannerCookies').style.display='none';}}catch(e){}})();
+</script>
 <script>
 function mostrarForm(){
   var f=document.getElementById('form-block');
