@@ -53,16 +53,53 @@ a{color:inherit}
 .btn-main:hover{filter:brightness(.94)}
 .link-sec{color:var(--tinta);font-size:1rem;text-decoration:none;border-bottom:1.5px solid var(--terracota-osc);padding-bottom:2px}
 
-/* ---- formulario ---- */
-.form-block{max-width:640px;margin:0 auto;padding:56px 5vw 72px;display:none}
-.form-block.visible{display:block}
-.form-card{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:14px;padding:32px}
-.form-card label{display:block;font-size:.88rem;font-weight:600;margin:16px 0 6px}
-.form-card input,.form-card select{width:100%;padding:12px 14px;border:1.5px solid #d8ccb4;border-radius:10px;font:inherit;background:#fff}
-.form-card input:focus,.form-card select:focus{outline:none;border-color:var(--terracota-osc)}
-.form-card .btn-main{width:100%;margin-top:22px}
-.micro{font-size:.8rem;color:var(--texto);margin-top:12px;text-align:center}
-#ok{display:none;background:#eef5e9;border:1.5px solid #c4d6b4;border-radius:12px;padding:20px;text-align:center;font-weight:600;color:#4d6640}
+/* ---- showcase: videos -> barra proceso -> datos ascendentes ---- */
+.mockups-showcase{padding:48px 0 56px;overflow:hidden;position:relative;border-top:1px solid #e3d9c6}
+.mockups-head{max-width:1400px;margin:0 auto 24px;padding:0 5vw;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mockups-head h2{font-size:1.7rem;letter-spacing:-.01em;margin-bottom:4px}
+.mockups-head p{color:var(--texto);font-size:.98rem;max-width:560px}
+.mockups-viewport,.data-viewport{overflow:hidden;width:100%;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
+.mockups-track{display:flex;width:max-content;padding:10px 0 14px;animation:deslizar-der 55s linear infinite}
+.mockups-group{display:flex;gap:24px;padding-right:24px;flex-shrink:0}
+.mockups-viewport:hover .mockups-track,.data-viewport:hover .data-track{animation-play-state:paused}
+@keyframes deslizar-der{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.phone-card{flex:0 0 auto;width:190px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone-frame{position:relative;width:100%;aspect-ratio:9/16;background:#241d14;border-radius:28px;padding:8px;
+  border:2px solid #3c3022;box-shadow:0 14px 28px rgba(43,36,26,.16),inset 0 0 0 1px rgba(232,179,106,.18);
+  transition:transform .3s ease,box-shadow .3s ease}
+.phone-card:hover .phone-frame{transform:translateY(-5px);box-shadow:0 20px 38px rgba(43,36,26,.22),inset 0 0 0 1px rgba(232,179,106,.35)}
+.phone-notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:11px;background:#241d14;border-radius:999px;z-index:2}
+.phone-screen{width:100%;height:100%;border-radius:20px;overflow:hidden;background:#1a150f;position:relative}
+.phone-screen video{width:100%;height:100%;object-fit:cover;display:block}
+.phone-label{font-size:.8rem;color:var(--texto);letter-spacing:.02em;text-align:center}
+.phone-label strong{color:var(--tinta);font-weight:700}
+
+/* ---- barra conectora minimalista ---- */
+.flow-bridge{max-width:920px;margin:18px auto 20px;padding:0 5vw;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.flow-pill{background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:999px;padding:8px 18px;font-size:.85rem;color:var(--tinta);display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(43,36,26,.06)}
+.flow-pill b{color:#e8590c;font-family:'Handjet',monospace;font-size:1.15rem;letter-spacing:.03em}
+.flow-arrow{font-family:'Handjet',monospace;font-size:1.6rem;font-weight:700;color:#e8590c;line-height:1}
+
+/* ---- salida de datos y graficas ascendentes ---- */
+.data-track{display:flex;width:max-content;padding:8px 0 12px;animation:deslizar-izq 42s linear infinite}
+.data-group{display:flex;gap:20px;padding-right:20px;flex-shrink:0;align-items:stretch}
+@keyframes deslizar-izq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.data-card{flex:0 0 auto;width:230px;background:var(--beige-claro);border:1.5px solid #e3d9c6;border-radius:16px;padding:16px 18px;
+  box-shadow:0 10px 24px rgba(43,36,26,.07);display:flex;flex-direction:column;gap:8px}
+.data-top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--texto)}
+.data-badge{background:rgba(232,89,12,.12);color:#e8590c;font-weight:700;padding:2px 8px;border-radius:999px;font-size:.74rem}
+.data-num{font-family:'Handjet',monospace;font-size:2.2rem;font-weight:700;line-height:1;color:var(--tinta)}
+.data-desc{font-size:.82rem;color:var(--texto);line-height:1.3}
+.data-chart{height:58px;width:100%;margin-top:auto}
+.data-bars{display:flex;align-items:flex-end;gap:5px;height:54px;padding-top:6px;margin-top:auto}
+.data-bars span{flex:1;background:linear-gradient(180deg,#e8590c 0%,#c9a87c 100%);border-radius:4px 4px 2px 2px;display:block;animation:crecer 2.6s ease-in-out infinite alternate}
+.data-bars span:nth-child(2){animation-delay:.2s}
+.data-bars span:nth-child(3){animation-delay:.4s}
+.data-bars span:nth-child(4){animation-delay:.6s}
+.data-bars span:nth-child(5){animation-delay:.8s}
+@keyframes crecer{0%{transform:scaleY(.78);transform-origin:bottom}100%{transform:scaleY(1);transform-origin:bottom}}
 
 /* ---- secciones ---- */
 .seccion{max-width:1400px;margin:0 auto;padding:56px 5vw;border-top:1px solid #e3d9c6}
@@ -115,7 +152,33 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
   .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.4) 0%,rgba(245,239,228,.92) 70%,rgba(245,239,228,.95) 100%)}
   .hero-overlay{align-items:flex-end;padding-bottom:36px}
   .hero-inner{max-width:100%}
+  .phone-card{width:160px}
+  .mockups-track{animation-duration:45s}
+  .mockups-group{gap:16px;padding-right:16px}
+  .data-card{width:195px}
 }
+
+.hero{overflow:hidden}
+.hero-inner h1{font-size:clamp(3rem,8vw,7.4rem);line-height:1.04}
+.hero-inner p,.seccion p,.sample-body a,.direccion{font-family:system-ui,sans-serif}
+.hero-inner p{margin:1rem 0 1.65rem;line-height:1.55;max-width:46ch}
+.sample,.solicitud{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);align-items:start;gap:clamp(2rem,7vw,7rem)}
+.sample h2,.solicitud h2{font-family:'Handjet',monospace;font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.04;margin-bottom:1rem}
+.sample-list{border-top:2px solid var(--tinta)}
+.sample-list details{border-bottom:1px solid #bcab90;scroll-margin-top:1rem}
+.sample-list summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:1.35rem;padding:.85rem 0;list-style:none}
+.sample-list summary::-webkit-details-marker{display:none}
+.sample-list summary::after{content:'+';color:var(--terracota-osc)}
+.sample-list details[open] summary::after{content:'−'}
+.sample-body{padding:0 1rem 1.6rem 0}
+.sample-body p{margin:.5rem 0 1rem;color:#514738}
+.sample-body a{text-underline-offset:.2em;color:var(--terracota-osc)}
+.solicitud{align-items:center;background:#eee3cf}
+.solicitud .btn-main{display:inline-block}
+.direccion{margin:.65rem 0;color:#514738}
+:focus-visible{outline:3px solid #8e3b18;outline-offset:4px}
+@media(max-width:800px){.hero-overlay{align-items:center;padding-top:4rem}.hero img{height:clamp(560px,85svh,820px)}.sample,.solicitud{grid-template-columns:1fr;gap:1rem}.sample .lead{margin-bottom:0}.cta-row{gap:1rem}}
+@media(prefers-reduced-motion:reduce){.palabras,.mockups-track,.data-bars span{animation:none}.hero img{transition:none}.mockups-viewport{overflow-x:auto}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JKR09VVELG"></script>
@@ -137,43 +200,100 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
     <a href="#datos">Datos</a>
     <a href="#despues">Después</a>
   </div>
-  <button class="btn-nav" onclick="mostrarForm()">Pedir informe</button>
+  <a class="btn-nav" href="#solicitud">Pedir informe</a>
 </nav>
 
 <section class="hero">
   <img src="hero-v3.jpg" alt="Cerebro con neuronas en trama de semitonos, en tonos beige y terracota">
   <div class="hero-overlay">
     <div class="hero-inner">
-      <h1>Los datos de
-        <span class="carrusel"><span class="palabras">
+      <h1 aria-label="Qué se busca en Google sobre salud mental">Qué se busca sobre<br>
+        <span class="carrusel" aria-hidden="true"><span class="palabras">
           <span>la ansiedad</span><span>las fobias</span><span>la pareja</span><span>la infancia</span><span>el duelo</span><span>la ansiedad</span>
-        </span></span><br>para todo el mundo</h1>
+        </span></span></h1>
+      <p>Descubre qué preguntas se hacen en Google sobre tu especialidad y cuáles podrías responder desde tu consulta de psicología.</p>
+      <div class="cta-row"><a class="btn-main" href="#muestra">Explorar un ejemplo</a><a class="link-sec" href="#informe">Qué incluye el informe</a></div>
     </div>
   </div>
 </section>
 
-<div class="form-block" id="form-block">
-  <div class="form-card">
-    <form id="form">
-      <label for="f-email">Tu email profesional</label>
-      <input type="email" id="f-email" placeholder="tu@correo.com" required>
-      <label for="f-nicho">Tu especialidad</label>
-      <select id="f-nicho" required>
-        <option value="">Elige tu especialidad…</option>
-        <option>Ansiedad y estrés</option>
-        <option>Fobias específicas</option>
-        <option>Terapia de pareja</option>
-        <option>Psicología infantil y adolescente</option>
-        <option>Depresión y ánimo</option>
-        <option>Duelo y pérdidas</option>
-        <option>Otra</option>
-      </select>
-      <button class="btn-main" type="submit">Enviarme el informe gratis</button>
-      <p class="micro">Gratis y sin compromiso. Un email, nada más.</p>
-    </form>
-    <div id="ok">Listo. Revisa tu email en 24-48 h con tu informe de búsquedas.</div>
-  </div>
+<section class="seccion sample" id="muestra">
+  <div><h2>De una búsqueda a un artículo</h2><p class="lead">Elige tu especialidad para ver una pregunta de ejemplo y cómo convertirla en contenido para tu consulta.</p></div>
+  <div class="sample-list"><details id="tema-ansiedad"><summary>Ansiedad</summary><div class="sample-body"><h3>¿Por qué me pongo nervioso el domingo por la tarde?</h3><p>Un artículo que explique la preocupación anticipada con el ejemplo de la vuelta al trabajo.</p><a href="mailto:hola@noledesvueltas.com?subject=Informe%20de%20b%C3%BAsquedas%20sobre%20ansiedad">Pedir el informe de ansiedad por email</a></div></details>
+<details id="tema-fobias"><summary>Fobias</summary><div class="sample-body"><h3>¿Cómo se llama el miedo a vomitar?</h3><p>Una guía sobre la emetofobia que responda a quien todavía desconoce el nombre de ese miedo.</p><a href="mailto:hola@noledesvueltas.com?subject=Informe%20de%20b%C3%BAsquedas%20sobre%20fobias">Pedir el informe de fobias por email</a></div></details>
+<details id="tema-pareja"><summary>Pareja</summary><div class="sample-body"><h3>¿Cómo retomamos una conversación después de discutir?</h3><p>Una guía para parejas con ejemplos de cómo pedir una pausa y acordar cuándo volver a hablar.</p><a href="mailto:hola@noledesvueltas.com?subject=Informe%20de%20b%C3%BAsquedas%20sobre%20pareja">Pedir el informe de pareja por email</a></div></details>
+<details id="tema-infancia"><summary>Infancia</summary><div class="sample-body"><h3>¿Qué le digo a mi hijo cuando tiene miedo de ir al cole?</h3><p>Un artículo para familias con ejemplos de preguntas para entender qué ocurre antes de entrar en clase.</p><a href="mailto:hola@noledesvueltas.com?subject=Informe%20de%20b%C3%BAsquedas%20sobre%20infancia">Pedir el informe de infancia por email</a></div></details>
 </div>
+</section>
+<section class="mockups-showcase" id="ejemplos" aria-label="Fábrica de contenidos y datos">
+  <div class="mockups-head">
+    <div>
+      <h2>Vídeos de psicología en distintos formatos</h2>
+      <p>Explora las piezas en vídeo. Los gráficos ilustran las métricas que se pueden seguir al publicar contenido.</p>
+    </div>
+  </div>
+  <div class="mockups-viewport">
+    <div class="mockups-track">
+      <div class="mockups-group">
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/emetofobia-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Explicativo 3D</strong> · Emetofobia</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/reel-ugc.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Reel UGC</strong> · Embarazo</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/historia-marta.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Historia</strong> · Caso Marta</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/cocina-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Escena 3D</strong> · Cocina</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/formato-25d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Formato 2.5D</strong> · Ansiedad</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/emetofobia-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Explicativo 3D</strong> · Emetofobia</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/reel-ugc.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Reel UGC</strong> · Embarazo</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/historia-marta.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Historia</strong> · Caso Marta</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/cocina-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Escena 3D</strong> · Cocina</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/formato-25d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Formato 2.5D</strong> · Ansiedad</div></div>
+      </div>
+      <div class="mockups-group" aria-hidden="true">
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/emetofobia-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Explicativo 3D</strong> · Emetofobia</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/reel-ugc.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Reel UGC</strong> · Embarazo</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/historia-marta.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Historia</strong> · Caso Marta</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/cocina-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Escena 3D</strong> · Cocina</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/formato-25d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Formato 2.5D</strong> · Ansiedad</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/emetofobia-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Explicativo 3D</strong> · Emetofobia</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/reel-ugc.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Reel UGC</strong> · Embarazo</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/historia-marta.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Historia</strong> · Caso Marta</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/cocina-3d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Escena 3D</strong> · Cocina</div></div>
+        <div class="phone-card"><div class="phone-frame"><span class="phone-notch"></span><div class="phone-screen"><video src="videos/formato-25d.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="phone-label"><strong>Formato 2.5D</strong> · Ansiedad</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-bridge" aria-label="Proceso de conversión">
+    <div class="flow-pill"><b>01</b> Vídeos que responden dudas reales</div>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <div class="flow-pill"><b>02</b> Posicionamiento en Google</div>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <div class="flow-pill"><b>03</b> Tráfico y pacientes en tu consulta</div>
+  </div>
+
+  <div class="data-viewport">
+    <div class="data-track">
+      <div class="data-group">
+        <div class="data-card"><div class="data-top"><span>Búsquedas / mes</span><span class="data-badge">+340%</span></div><div class="data-num">6.600</div><div class="data-desc">Consultas reales sobre emetofobia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4 L176 54 L4 54 Z" fill="rgba(232,89,12,0.12)"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Clics orgánicos</span><span class="data-badge">+185%</span></div><div class="data-num">2.480</div><div class="data-desc">Visitas cualificadas sin anuncios</div><div class="data-bars"><span style="height:28%"></span><span style="height:44%"></span><span style="height:60%"></span><span style="height:78%"></span><span style="height:100%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Huecos Google</span><span class="data-badge">TOP 3</span></div><div class="data-num">50+</div><div class="data-desc">Términos con baja competencia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 46 Q55 44 92 28 T176 6" stroke="#a8845a" stroke-width="3" stroke-linecap="round"/><circle cx="176" cy="6" r="4" fill="#e8590c"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Retención vídeo</span><span class="data-badge">68%</span></div><div class="data-num">4,2x</div><div class="data-desc">Más tiempo en página y consulta</div><div class="data-bars"><span style="height:35%"></span><span style="height:52%"></span><span style="height:66%"></span><span style="height:85%"></span><span style="height:98%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Búsquedas / mes</span><span class="data-badge">+340%</span></div><div class="data-num">6.600</div><div class="data-desc">Consultas reales sobre emetofobia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4 L176 54 L4 54 Z" fill="rgba(232,89,12,0.12)"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Clics orgánicos</span><span class="data-badge">+185%</span></div><div class="data-num">2.480</div><div class="data-desc">Visitas cualificadas sin anuncios</div><div class="data-bars"><span style="height:28%"></span><span style="height:44%"></span><span style="height:60%"></span><span style="height:78%"></span><span style="height:100%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Huecos Google</span><span class="data-badge">TOP 3</span></div><div class="data-num">50+</div><div class="data-desc">Términos con baja competencia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 46 Q55 44 92 28 T176 6" stroke="#a8845a" stroke-width="3" stroke-linecap="round"/><circle cx="176" cy="6" r="4" fill="#e8590c"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Retención vídeo</span><span class="data-badge">68%</span></div><div class="data-num">4,2x</div><div class="data-desc">Más tiempo en página y consulta</div><div class="data-bars"><span style="height:35%"></span><span style="height:52%"></span><span style="height:66%"></span><span style="height:85%"></span><span style="height:98%"></span></div></div>
+      </div>
+      <div class="data-group" aria-hidden="true">
+        <div class="data-card"><div class="data-top"><span>Búsquedas / mes</span><span class="data-badge">+340%</span></div><div class="data-num">6.600</div><div class="data-desc">Consultas reales sobre emetofobia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4 L176 54 L4 54 Z" fill="rgba(232,89,12,0.12)"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Clics orgánicos</span><span class="data-badge">+185%</span></div><div class="data-num">2.480</div><div class="data-desc">Visitas cualificadas sin anuncios</div><div class="data-bars"><span style="height:28%"></span><span style="height:44%"></span><span style="height:60%"></span><span style="height:78%"></span><span style="height:100%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Huecos Google</span><span class="data-badge">TOP 3</span></div><div class="data-num">50+</div><div class="data-desc">Términos con baja competencia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 46 Q55 44 92 28 T176 6" stroke="#a8845a" stroke-width="3" stroke-linecap="round"/><circle cx="176" cy="6" r="4" fill="#e8590c"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Retención vídeo</span><span class="data-badge">68%</span></div><div class="data-num">4,2x</div><div class="data-desc">Más tiempo en página y consulta</div><div class="data-bars"><span style="height:35%"></span><span style="height:52%"></span><span style="height:66%"></span><span style="height:85%"></span><span style="height:98%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Búsquedas / mes</span><span class="data-badge">+340%</span></div><div class="data-num">6.600</div><div class="data-desc">Consultas reales sobre emetofobia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><path d="M4 48 L38 42 L74 34 L112 22 L146 14 L176 4 L176 54 L4 54 Z" fill="rgba(232,89,12,0.12)"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Clics orgánicos</span><span class="data-badge">+185%</span></div><div class="data-num">2.480</div><div class="data-desc">Visitas cualificadas sin anuncios</div><div class="data-bars"><span style="height:28%"></span><span style="height:44%"></span><span style="height:60%"></span><span style="height:78%"></span><span style="height:100%"></span></div></div>
+        <div class="data-card"><div class="data-top"><span>Huecos Google</span><span class="data-badge">TOP 3</span></div><div class="data-num">50+</div><div class="data-desc">Términos con baja competencia</div><svg class="data-chart" viewBox="0 0 180 54" fill="none"><path d="M4 46 Q55 44 92 28 T176 6" stroke="#a8845a" stroke-width="3" stroke-linecap="round"/><circle cx="176" cy="6" r="4" fill="#e8590c"/></svg></div>
+        <div class="data-card"><div class="data-top"><span>Retención vídeo</span><span class="data-badge">68%</span></div><div class="data-num">4,2x</div><div class="data-desc">Más tiempo en página y consulta</div><div class="data-bars"><span style="height:35%"></span><span style="height:52%"></span><span style="height:66%"></span><span style="height:85%"></span><span style="height:98%"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="seccion" id="informe">
   <h2>Qué contiene tu informe</h2>
@@ -204,6 +324,10 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
   </div>
 </section>
 
+<section class="seccion solicitud" id="solicitud">
+  <div><h2>Pide tu informe gratuito</h2><p>Escríbenos con tu especialidad y la población con la que trabajas.</p></div>
+  <div><a class="btn-main" href="mailto:hola@noledesvueltas.com?subject=Informe%20de%20b%C3%BAsquedas%20sobre%20mi%20especialidad">Redactar el correo</a><p class="direccion">hola@noledesvueltas.com</p></div>
+</section>
 <div class="footer-zone">
   <div class="fz-inner">
     <div class="fz-cols">
@@ -215,15 +339,15 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
       <div class="fz-col">
         <h4>EL INFORME</h4>
         <a href="#informe">Qué contiene</a>
-        <a href="#numeros">Los números</a>
+        <a href="#datos">Los números</a>
         <a href="#despues">¿Y después?</a>
       </div>
       <div class="fz-col">
         <h4>ESPECIALIDADES</h4>
-        <a href="#">Ansiedad</a>
-        <a href="#">Fobias</a>
-        <a href="#">Pareja</a>
-        <a href="#">Infancia</a>
+        <a href="#tema-ansiedad">Ansiedad</a>
+        <a href="#tema-fobias">Fobias</a>
+        <a href="#tema-pareja">Pareja</a>
+        <a href="#tema-infancia">Infancia</a>
       </div>
       <div class="fz-col">
         <h4>LEGAL</h4>
@@ -233,7 +357,7 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
       </div>
     </div>
     <div class="fz-base">© 2026 NOLEDESVUELTAS
-      <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('cookies');return false">TERMS</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
+      <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('aviso');return false">AVISO LEGAL</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
     </div>
   </div>
 </div>
@@ -248,7 +372,7 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
 <script>
 var LEGAL={
  aviso:{t:'Aviso legal',x:'<p><strong>Titular:</strong> No le des vueltas · análisis de búsquedas en salud mental.</p><p><strong>Contacto:</strong> hola@noledesvueltas.com.</p><p>El contenido de este sitio tiene carácter informativo y no sustituye la consulta con profesionales de la salud mental.</p>'},
- privacidad:{t:'Política de privacidad',x:'<p>Los datos que envíes por el formulario (nombre y email) se utilizan únicamente para enviarte el informe solicitado.</p><p>No se ceden a terceros con fines comerciales. Puedes solicitar su eliminación escribiendo a hola@noledesvueltas.com.</p>'},
+ privacidad:{t:'Política de privacidad',x:'<p>Los datos que envíes por correo para pedir el informe se utilizan únicamente para enviarte el informe solicitado.</p><p>No se ceden a terceros con fines comerciales. Puedes solicitar su eliminación escribiendo a hola@noledesvueltas.com.</p>'},
  cookies:{t:'Política de cookies',x:'<p>Este sitio utiliza cookies analíticas para conocer de forma agregada cómo se usa la página y mejorarla.</p><p>No utilizamos cookies publicitarias ni de seguimiento de terceros con fines comerciales.</p>'}
 };
 function abrirLegal(k){var d=LEGAL[k];document.getElementById('legalTitulo').textContent=d.t;document.getElementById('legalTexto').innerHTML=d.x;document.getElementById('modalLegal').classList.add('abierto');}
@@ -257,22 +381,17 @@ function aceptarCookies(){var b=document.getElementById('bannerCookies');b.style
 (function(){try{if(localStorage.getItem('cookiesOk')==='1'){document.getElementById('bannerCookies').style.display='none';}}catch(e){}})();
 </script>
 <script>
-function mostrarForm(){
-  var f=document.getElementById('form-block');
-  f.classList.add('visible');
-  f.scrollIntoView({behavior:'smooth'});
+function abrirEjemplo() {
+  const tema = document.getElementById(location.hash.slice(1));
+  if (tema && tema.matches('.sample-list details')) tema.open = true;
 }
-document.getElementById('form').addEventListener('submit',function(e){
-  e.preventDefault();
-  // Conectar aquí con el backend/formulario real (Tally, Google Forms o API propia)
-  document.getElementById('form').style.display='none';
-  document.getElementById('ok').style.display='block';
-});
+window.addEventListener('hashchange', abrirEjemplo);
+abrirEjemplo();
 </script>
 <script>
 // parallax suave del hero con el raton
 (function(){
-  if(window.matchMedia('(hover: none)').matches) return;
+  if(window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches) return;
   var img=document.querySelector('.hero img');
   if(!img) return;
   var tx=0,ty=0;
