@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Entiende por qué aplazar la cita puede mantener el miedo al dentista. Mira el ciclo en vídeo y encuentra formas concretas de preparar tu próxima visita.">
+  <title>Miedo al dentista y el ciclo de la evitación | No le des vueltas</title>
+  <style>
+:root {
+  --paper: #f5ead5; --panel: #fff8e9; --ink: #271a13; --muted: #624836;
+  --line: #bc9774; --caramel: #f0d7b6; --orange: #f46619; --link: #8d3208;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: Georgia, serif; text-wrap: balance; line-height: 1.09; }
+h1 { font-size: clamp(2.65rem, 6vw, 5.2rem); letter-spacing: -.062em; }
+h2 { font-size: clamp(1.86rem, 3.6vw, 2.85rem); letter-spacing: -.045em; }
+h3 { font-size: clamp(1.36rem, 2vw, 1.85rem); letter-spacing: -.028em; }
+p + p { margin-top: .9rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .16em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+.skip { position: absolute; transform: translateY(-150%); padding: .5rem; background: var(--panel); z-index: 3; }
+.skip:focus { transform: translateY(0); }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.narrow { width: min(720px, calc(100% - 48px)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.navbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px 30px; flex-wrap: wrap; padding-block: 10px; }
+.brand { color: var(--ink); font: 700 clamp(1.27rem, 4vw, 1.7rem)/1 Georgia, serif; letter-spacing: -.045em; text-decoration: none; }
+.brand-mark { display: inline-block; width: 14px; height: 14px; margin-right: 8px; background: var(--orange); box-shadow: -3px 3px 0 var(--ink); }
+.navlinks { display: flex; gap: 9px 22px; flex-wrap: wrap; }
+.navlinks a { font-size: .88rem; font-weight: 650; }
+.eyebrow, .node-name { color: var(--link); font: 700 .79rem/1.45 ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.eyebrow { margin-bottom: .9rem; }
+.hero { display: grid; grid-template-columns: .96fr 1.04fr; align-items: center; gap: clamp(24px, 5vw, 68px); padding-block: clamp(38px, 7vw, 91px); }
+.hero .dek { max-width: 39ch; margin-top: 1rem; }
+.dek { color: var(--muted); font-size: clamp(1.02rem, 2.4vw, 1.23rem); }
+.hero > img, .cover { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 6px 6px 0 var(--caramel); }
+.button { display: inline-flex; gap: .55em; margin-top: 1.4rem; border: 1px solid var(--ink); padding: .63rem .93rem; background: var(--orange); color: var(--ink); text-decoration: none; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+.button:hover { background: var(--caramel); }
+.section { padding-block: clamp(32px, 6vw, 68px); border-top: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 1.45rem; }
+.card { border: 1px solid var(--line); background: var(--panel); padding: clamp(16px, 4vw, 27px); }
+.card .eyebrow { margin-bottom: .42rem; }
+.card h3 a { color: var(--ink); }
+.card p:last-child { margin-top: .68rem; }
+.masthead + main { min-height: 60vh; }
+.article-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(314px, 29vw, 390px);
+  padding-block: clamp(24px, 2.4vw, 36px);
+}
+.article-intro > div { max-width: min(610px, 55%); }
+.article-intro h1 { font-size: clamp(2.35rem, 4.5vw, 3.55rem); }
+.article-intro .dek { max-width: 46ch; margin-top: .9rem; }
+.article-intro .cover {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: min(0px, max(-60px, calc((1120px - 100vw) / 2 + 24px)));
+  width: 55%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 20%, #000 88%, transparent),
+    linear-gradient(180deg, transparent, #000 12%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.article-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(175px, 18vw, 224px);
+  grid-template-areas: "content sidebar";
+  align-items: start;
+  gap: clamp(28px, 4.8vw, 62px);
+  padding-block: clamp(24px, 2.8vw, 32px) 55px;
+  border-top: 1px solid var(--line);
+}
+.contents {
+  grid-area: sidebar;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: .8rem 1rem .9rem;
+  background: var(--panel);
+  border-top: 3px solid var(--orange);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.contents .eyebrow { margin-bottom: .15rem; }
+.article-grid .prose { grid-area: content; min-width: 0; padding: 0; }
+.prose section + section { margin-top: clamp(32px, 5.2vw, 56px); }
+.prose section > p, .prose section > blockquote { max-width: 62ch; }
+.prose h2 { font-size: clamp(1.7rem, 3.5vw, 2.45rem); }
+.prose section { scroll-margin-top: 1.15rem; }
+@media (max-width: 950px) {
+  .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sidebar" "content";
+    gap: 24px;
+  }
+  .contents { position: static; flex-direction: row; flex-wrap: wrap; column-gap: 1.15rem; }
+  .contents .eyebrow { flex-basis: 100%; }
+}
+@media (max-width: 700px) {
+  .article-intro { min-height: auto; gap: 8px; padding-bottom: 12px; }
+  .article-intro > div { max-width: none; }
+  .article-intro .cover {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: 265px;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    mask-image: radial-gradient(ellipse, #000 48%, transparent 84%);
+  }
+}
+.prose h2, .prose h3 { margin-bottom: .7rem; }
+.prose blockquote { margin: 1.1rem 0 0; padding: .7rem .95rem; border-left: 4px solid var(--orange); background: var(--panel); }
+.diagram { margin: 1.1rem 0; padding: clamp(14px, 3.5vw, 25px); background: var(--caramel); border: 1px solid var(--line); }
+.diagram figcaption { margin-top: .85rem; font-size: .86rem; color: var(--muted); }
+.flow { display: grid; grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.node { position: relative; display: flex; flex-direction: column; gap: .33rem; border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--line); background: var(--panel); padding: .6rem; font-size: .91rem; line-height: 1.4; }
+.node-name { display: block; letter-spacing: .015em; }
+.node::before { content: ""; display: block; width: 12px; height: 12px; margin-bottom: .25rem; background: repeating-linear-gradient(45deg, var(--orange) 0 2px, var(--panel) 2px 3px); border: 1px solid var(--ink); }
+.node + .node::after { content: ""; position: absolute; top: 50%; left: -16px; width: 14px; height: 10px; background: var(--ink); clip-path: polygon(0 40%, 57% 40%, 57% 0, 100% 50%, 57% 100%, 57% 60%, 0 60%); }
+.node strong { font-weight: 700; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: .95rem 0; }
+.compare > div { background: var(--panel); border: 1px solid var(--line); padding: .72rem .85rem; }
+.compare dt { font-weight: 700; }
+.compare dd { margin: .18rem 0 0; }
+.sources { border-top: 1px solid var(--line); padding-top: 1.2rem; font-size: .91rem; }
+.sources ul { padding-left: 1.25em; }
+footer { border-top: 1px solid var(--line); padding-block: 22px; font-size: .86rem; }
+footer p { color: var(--muted); }
+@media (max-width: 750px) { .hero { grid-template-columns: 1fr; } }
+@media (max-width: 660px) {
+  .wrap, .narrow { width: calc(100% - 32px); }
+  .cards, .flow, .compare { grid-template-columns: 1fr; }
+  .node + .node::after { top: -13px; left: 18px; transform: rotate(90deg); }
+}
+
+/* No le des vueltas: halftone + pixel art */
+.brand-mark { box-shadow: -4px 4px 0 var(--ink), 4px -4px 0 var(--orange); image-rendering: pixelated; }
+.article-intro .cover { image-rendering: auto; }
+.contents { border: 2px solid var(--ink); border-top: 4px solid var(--orange); box-shadow: 4px 4px 0 var(--ink); }
+.diagram {
+  position: relative;
+  background-color: var(--panel);
+  background-image: radial-gradient(circle, rgba(244,102,25,.22) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--orange);
+}
+.node {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background-color: var(--panel);
+}
+.node::before {
+  width: 14px;
+  height: 14px;
+  background: repeating-linear-gradient(45deg, var(--orange) 0 2px, var(--panel) 2px 4px);
+}
+.node + .node::after { background: var(--orange); }
+.prose blockquote { box-shadow: 4px 4px 0 var(--ink); }
+.button { box-shadow: 4px 4px 0 var(--ink); }
+@media (max-width: 660px) {
+  .diagram { box-shadow: 4px 4px 0 var(--orange); }
+  .flow { gap: 12px; }
+}
+.cycle-video { margin: 1.65rem 0 0; }
+.cycle-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.cycle-video figcaption { margin-top: .5rem; color: var(--muted); font-size: .86rem; }
+.cycle-video details { margin-top: .65rem; max-width: 62ch; font-size: .9rem; }
+.cycle-video summary { width: fit-content; color: var(--link); cursor: pointer; }
+.cycle-video details p { margin-top: .5rem; }
+.prep-list { max-width: 62ch; padding-left: 1.35rem; margin: 1rem 0; }
+.prep-list li + li { margin-top: .65rem; }
+.article-cta {
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--orange);
+  background: var(--panel);
+  padding: clamp(18px, 4vw, 32px);
+}
+.article-cta .destination { margin-top: .85rem; color: var(--muted); font-size: .85rem; }
+
+html { overflow-x: clip; }
+img, video { max-width: 100%; }
+@media (max-width: 820px) and (min-width: 701px) {
+  .article-intro > div { max-width: 58%; }
+  .article-intro .cover { width: 48%; }
+}
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .article-intro h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .button { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap navbar">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>No le des vueltas</a>
+      <nav class="navlinks" aria-label="Navegación principal"><a href="#ciclo">El ciclo</a><a href="#video-del-ciclo">Vídeo</a><a href="#paso">Preparar la visita</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+  <article>
+    <header class="wrap article-intro">
+      <div>
+        <p class="eyebrow">Miedos y fobias</p>
+      <h1>Miedo al dentista: el ciclo de aplazar la cita</h1>
+      <p class="dek">Aplazar la cita puede aliviarte en el momento. Si el miedo vuelve cada vez que piensas en pedir otra, quizá estés entrando en un ciclo de evitación.</p>
+      </div>
+      <img class="cover" src="/media/miedo-al-dentista/portada-articulo.jpg" width="1536" height="1024" alt="Una mano cerca de un teléfono y una agenda cerrada.">
+    </header>
+    <div class="wrap article-grid">
+      <nav class="contents" aria-label="En este artículo"><p class="eyebrow" aria-hidden="true">En este artículo</p><a href="#ciclo">El ciclo del miedo</a><a href="#video-del-ciclo">Ver el vídeo</a><a href="#anticipacion">Antes de la cita</a><a href="#paso">Preparar la visita</a><a href="#apoyo">Buscar apoyo</a></nav>
+      <div class="prose">
+        <section id="ciclo">
+          <h2>Cómo se repite el ciclo del miedo</h2>
+          <p>Piensas en llamar, te entra miedo y lo dejas para otro día. Al aplazar la llamada, baja la tensión. Ese alivio inmediato puede hacer que dejarlo para más tarde vuelva a parecer la opción más fácil.</p>
+          <figure class="diagram">
+            <ol class="flow" role="list">
+              <li class="node"><span class="node-name">Anticipas</span> «Seguro que va a doler».</li>
+              <li class="node"><span class="node-name">Evitas</span> Decides llamar la semana que viene.</li>
+              <li class="node"><span class="node-name">Te alivia</span> Por ahora, baja la tensión.</li>
+              <li class="node"><span class="node-name">Vuelve el miedo</span> Cuando piensas otra vez en llamar.</li>
+            </ol>
+            <figcaption>Un ejemplo de cómo puede repetirse el ciclo.</figcaption>
+          </figure>
+          <figure class="cycle-video" id="video-del-ciclo">
+            <video controls playsinline preload="metadata" width="1280" height="720" poster="/media/miedo-al-dentista/portada.png" aria-label="Vídeo: miedo al dentista y el ciclo de aplazar la cita">
+              <source src="/media/miedo-al-dentista/video.mp4" type="video/mp4">
+              <p><a href="/media/miedo-al-dentista/video.mp4">Abrir el vídeo del ciclo</a></p>
+            </video>
+            <figcaption>El ciclo de aplazar la cita en 37 segundos. Vídeo con subtítulos en español.</figcaption>
+            <details>
+              <summary>Leer la transcripción</summary>
+              <p>Vas a pedir cita con el dentista. Coges el móvil, pero, al pensar en llamar, notas miedo y tensión. Lo dejas para mañana. En ese momento, aparece un alivio breve. Días después, vuelves a pensar en la cita y el miedo puede aparecer otra vez.</p>
+              <p>Así puede repetirse el ciclo: pensar en la cita, sentir miedo, aplazar y notar alivio. No le ocurre igual a todo el mundo. Observar cada paso, sin juzgarte, puede ayudarte a entender mejor este patrón.</p>
+            </details>
+          </figure>
+          <p>En un estudio con <strong>1.036 participantes en Australia</strong>, el miedo dental se asoció con aplazar las visitas y acudir cuando ya había un problema. El estudio observó una relación entre esas conductas. <a href="https://doi.org/10.1111/cdoe.12005">Estudio de Armfield</a>.</p>
+        </section>
+        <section id="anticipacion">
+          <h2>La ansiedad puede empezar antes de la cita</h2>
+          <p>A veces basta con pensar en llamar. Quizá recuerdes una visita que te dolió o te imagines que no vas a saber cómo pedir que paren. A ese malestar que aparece antes de una situación temida se le llama <strong>ansiedad anticipatoria</strong>.</p>
+          <p>Una revisión internacional publicada en 2021 estimó que el <strong>15,3 % de las personas adultas</strong> sentía miedo o ansiedad dental y que el <strong>3,3 %</strong> lo vivía con intensidad grave. Las cifras resumen estudios de distintos lugares y formas de medir el miedo. <a href="https://pubmed.ncbi.nlm.nih.gov/33711405/">Revisión de Silveira y colaboradores</a>.</p>
+        </section>
+        <section id="paso">
+          <h2>Cómo preparar tu próxima visita</h2>
+          <p>Poner nombre a lo que te preocupa puede ayudarte a decidir qué decir o qué preguntar cuando llames.</p>
+          <ul class="prep-list">
+            <li><strong>Si te preocupa el dolor,</strong> díselo al equipo y pregunta qué opciones hay para manejarlo en tu caso.</li>
+            <li><strong>Si te angustia no saber qué va a pasar,</strong> pregunta cómo empezará la visita y si pueden explicarte cada paso.</li>
+            <li><strong>Si te inquieta no poder hablar durante la consulta,</strong> acuerda una señal para pedir una pausa, como levantar la mano.</li>
+          </ul>
+          <blockquote>«Me cuesta venir porque me da miedo. ¿Podéis contarme cómo empezaría la visita y cómo puedo pedir una pausa?»</blockquote>
+          <p>El servicio de salud escocés recomienda avisar al equipo dental de tu miedo y acordar una señal de pausa antes de empezar. <a href="https://www.nhsinform.scot/healthy-living/dental-health/visiting-the-dentist/coping-with-a-fear-of-the-dentist/">Guía de NHS inform</a>.</p>
+        </section>
+        <section class="sources" aria-labelledby="fuentes">
+          <h3 id="fuentes">Fuentes y lecturas</h3>
+          <ul>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/33711405/">Silveira y colaboradores (2021). Revisión sistemática sobre el miedo dental en adultos.</a></li>
+            <li><a href="https://doi.org/10.1111/cdoe.12005">Armfield (2013). Estudio sobre el ciclo del miedo dental y la evitación.</a></li>
+            <li><a href="https://www.nhsinform.scot/healthy-living/dental-health/visiting-the-dentist/coping-with-a-fear-of-the-dentist/">NHS inform. Cómo afrontar el miedo al dentista.</a></li>
+          </ul>
+        </section>
+        <section class="article-cta" id="apoyo" aria-labelledby="titulo-apoyo">
+          <h2 id="titulo-apoyo">¿El miedo sigue aplazando tus citas?</h2>
+          <p>Si te pasa a menudo y quieres trabajarlo, puedes buscar un profesional de la psicología con experiencia en ansiedad y fobias.</p>
+          <a class="button" href="https://www.buscopsicologa.es/index.php">Buscar un profesional <span aria-hidden="true">→</span></a>
+          <p class="destination">Buscador del Consejo General de la Psicología de España.</p>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+  <footer>
+    <div class="wrap">
+      <p><strong>No le des vueltas</strong> · Blog de psicología</p>
+      <p>Maqueta editorial. Contenido pendiente de revisión profesional.</p>
+    </div>
+  </footer>
+</body>
+</html>
