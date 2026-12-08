@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>No le des vueltas — Descubre qué busca la gente sobre tu especialidad</title>
+<link rel="canonical" href="https://noledesvueltas.com/">
 <meta name="description" content="Informe gratuito: las búsquedas reales que hacen los pacientes sobre tu especialidad de psicología y qué está sin cubrir en Google.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +35,7 @@ a{color:inherit}
 
 /* ---- hero full-bleed con texto superpuesto ---- */
 .hero{position:relative;width:100%;line-height:0}
-.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:center center;transition:transform .6s cubic-bezier(.2,.6,.3,1);will-change:transform;transform:scale(1.04)}
+.hero picture{display:block;width:100%}.hero img{width:100%;display:block;height:100vh;object-fit:cover;object-position:right center;transition:transform .6s cubic-bezier(.2,.6,.3,1);will-change:transform;transform:scale(1.04)}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(245,239,228,.9) 0%,rgba(245,239,228,0) 22%,rgba(245,239,228,0) 55%,rgba(245,239,228,.55) 80%,rgba(245,239,228,1) 100%)}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;
@@ -145,17 +146,32 @@ a{color:inherit}
 .footer-hero svg{display:block;width:100%;height:auto}
 footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px solid #e3d9c6;max-width:1400px;margin:0 auto}
 
-@media(max-width:800px){
+@media(max-width:960px){
+  html,body{overflow-x:clip}
+  .nav{position:relative;padding:16px 5vw 6px;gap:14px}
   .nav-links{display:none}
-  .hero img{height:100vh;object-position:center center}
-  .hero::before{background:linear-gradient(180deg,rgba(245,239,228,.95) 0%,rgba(245,239,228,.5) 30%)}
-  .hero::after{background:linear-gradient(180deg,rgba(245,239,228,.4) 0%,rgba(245,239,228,.92) 70%,rgba(245,239,228,.95) 100%)}
-  .hero-overlay{align-items:flex-end;padding-bottom:36px}
+  .btn-nav{padding:8px 16px;font-size:.88rem}
+  .hero{display:flex;flex-direction:column;padding:4px 0 36px;background:transparent}
+  .hero::before,.hero::after{display:none}
+  .hero picture{width:min(94%,460px);margin:0 auto}
+  .hero img{height:auto;max-height:40svh;object-fit:contain;object-position:center center;transform:none;mix-blend-mode:multiply;
+    -webkit-mask-image:radial-gradient(ellipse 68% 64% at 54% 52%,#000 44%,rgba(0,0,0,.65) 70%,transparent 98%);
+    mask-image:radial-gradient(ellipse 68% 64% at 54% 52%,#000 44%,rgba(0,0,0,.65) 70%,transparent 98%)}
+  .hero-overlay{position:static;display:block;padding:0 5vw;margin-top:-10px}
   .hero-inner{max-width:100%}
+  .hero-inner h1{font-size:clamp(2.55rem,10.5vw,4.3rem);line-height:1.04}
+  .hero-inner p{font-size:1rem;margin:.85rem 0 1.35rem;max-width:44ch}
   .phone-card{width:160px}
   .mockups-track{animation-duration:48s}
   .mockups-group{gap:16px;padding-right:16px}
   .data-card{width:195px}
+}
+@media(min-width:600px) and (max-width:960px){
+  .hero picture{width:min(82%,520px)}
+  .hero img{max-height:44svh}
+  .hero-overlay{max-width:660px;margin:-12px auto 0;text-align:center}
+  .hero-inner p{margin-inline:auto}
+  .cta-row{justify-content:center}
 }
 
 .hero{overflow:hidden}
@@ -177,7 +193,8 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
 .solicitud .btn-main{display:inline-block}
 .direccion{margin:.65rem 0;color:#514738}
 :focus-visible{outline:3px solid #8e3b18;outline-offset:4px}
-@media(max-width:800px){.hero-overlay{align-items:center;padding-top:4rem}.hero img{height:clamp(560px,85svh,820px)}.sample,.solicitud{grid-template-columns:1fr;gap:1rem}.sample .lead{margin-bottom:0}.cta-row{gap:1rem}}
+@media(max-width:800px){.sample,.solicitud{grid-template-columns:1fr;gap:1rem}.sample .lead{margin-bottom:0}.cta-row{gap:1rem}}
+@media(max-width:540px){.btn-main{width:100%;text-align:center}.numeros{display:grid;grid-template-columns:1fr;gap:14px}.fz-cols{gap:28px}.fz-col{flex:1 1 130px}.banner-cookies{padding:12px 5vw;font-size:.82rem;gap:10px 14px}}
 @media(prefers-reduced-motion:reduce){.palabras,.mockups-track,.data-bars span{animation:none}.hero img{transition:none}.mockups-viewport{overflow-x:auto}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -204,7 +221,7 @@ footer{padding:10px 5vw 16px;color:var(--texto);font-size:.85rem;border-top:1px 
 </nav>
 
 <section class="hero">
-  <img src="hero-v3.jpg" alt="Cerebro con neuronas en trama de semitonos, en tonos beige y terracota">
+  <picture><source media="(max-width: 960px)" srcset="hero-mobile-v4.jpg"><img src="hero-v3.jpg" alt="Cerebro con neuronas en trama de semitonos, en tonos beige y terracota"></picture>
   <div class="hero-overlay">
     <div class="hero-inner">
       <h1 aria-label="Qué se busca en Google sobre salud mental">Qué se busca sobre<br>
