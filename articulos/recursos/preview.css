@@ -1,0 +1,59 @@
+.indice {
+  max-width: 62rem;
+  margin-inline: auto;
+}
+.indice h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.indice ul {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.indice li {
+  list-style: none;
+  margin: 0;
+  display: flex;
+}
+.indice li a {
+  display: block;
+  width: 100%;
+  padding: .8rem 1rem;
+  background: #fffaf2;
+  border: 1px solid #c0663d;
+  border-radius: .4rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-underline-offset: .2em;
+}
+body > header, body > main:not(.indice) {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+main > p:first-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+main > article {
+  padding: clamp(16px, 4vw, 48px);
+  font-size: clamp(1rem, 1.4vw, 1.05rem);
+}
+article h1 {
+  margin-block: .35em .55em;
+  font-size: clamp(1.55rem, 4.7vw, 2.45rem);
+  text-wrap: balance;
+}
+article aside {
+  padding: clamp(12px, 3vw, 22px);
+}
+a:focus-visible {
+  outline: 3px solid #833b22;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .indice ul { grid-template-columns: 1fr; }
+}
