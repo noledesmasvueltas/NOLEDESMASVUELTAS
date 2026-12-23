@@ -215,6 +215,7 @@ img, video { max-width: 100%; }
   .button { width: 100%; justify-content: center; }
 }
 </style>
+<link rel="stylesheet" href="../assets/ndv-analytics.css">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -303,5 +304,20 @@ img, video { max-width: 100%; }
       <p>Maqueta editorial. Contenido pendiente de revisión profesional.</p>
     </div>
   </footer>
+<div class="ndv-analytics-footer">
+  <button type="button" data-analytics-settings hidden>Configurar cookies</button>
+  <span data-analytics-status role="status"></span>
+</div>
+<aside data-analytics-banner aria-label="Cookies de analítica" hidden>
+  <div>
+    <strong>Cookies de analítica</strong>
+    <p>Usamos Google Analytics para medir visitas si nos das permiso. <a href="../cookies/">Política de cookies</a></p>
+  </div>
+  <div>
+    <button type="button" data-analytics-choice="accepted">Aceptar</button>
+    <button type="button" data-analytics-choice="rejected">Rechazar</button>
+  </div>
+</aside>
+<script src="../assets/ndv-analytics.js" data-ga4="G-JKR09VVELG" defer></script>
 </body>
 </html>

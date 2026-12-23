@@ -353,6 +353,7 @@ justo antes de
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/ndv-analytics.css">
 </head>
 <body>
 
@@ -586,27 +587,15 @@ justo antes de
         <p class="fz-titulo">LEGAL</p>
         <a href="#" onclick="abrirLegal('aviso');return false">Aviso legal</a>
         <a href="#" onclick="abrirLegal('privacidad');return false">Privacidad</a>
-        <a href="#" onclick="abrirLegal('cookies');return false">Cookies</a>
+        <a href="cookies/">Cookies</a>
       </div>
     </div>
     <div class="fz-base">© 2026 NOLEDESVUELTAS
-      <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('aviso');return false">AVISO LEGAL</a> · <a href="#" onclick="abrirLegal('cookies');return false">COOKIES</a></span>
+      <span><a href="#" onclick="abrirLegal('privacidad');return false">PRIVACIDAD</a> · <a href="#" onclick="abrirLegal('aviso');return false">AVISO LEGAL</a> · <a href="cookies/">COOKIES</a></span>
     </div>
   </div>
 </div>
-<style>
-.ndv-cookie[hidden] { display: none; }
-.ndv-cookie { color: #38281f; background: #faf6ee; font-family: system-ui, sans-serif; }
-.ndv-cookie { position: fixed; z-index: 40; bottom: 1rem; left: 1rem; right: 1rem; max-width: 46rem; margin-inline: auto; padding: 1rem; border: 1px solid #c69b81; border-radius: .75rem; box-shadow: 0 .4rem 1.5rem #38281f30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-.ndv-cookie p { margin: .25rem 0 0; }
-.ndv-cookie a { color: #743a27; text-decoration: underline; }
-.ndv-cookie button { border: 0; border-radius: .5rem; background: #743a27; color: white; font: inherit; padding: .65rem 1rem; cursor: pointer; }
-</style>
-<aside class="ndv-cookie" aria-labelledby="ndv-cookie-title" hidden>
-  <div><strong id="ndv-cookie-title">Cookies y almacenamiento</strong>
-  <p>La web guarda en esta pestaña si has cerrado este aviso. <a href="/cookies/">Más información</a></p></div>
-  <div class="ndv-cookie-actions"><button type="button" value="accepted">Aceptar</button> <button type="button" value="rejected">Rechazar</button></div>
-</aside>
+
 <div class="modal-legal" id="modalLegal" onclick="if(event.target===this)cerrarLegal()">
   <div class="caja">
     <h3 id="legalTitulo"></h3>
@@ -622,24 +611,6 @@ var LEGAL={
 };
 function abrirLegal(k){var d=LEGAL[k];document.getElementById('legalTitulo').textContent=d.t;document.getElementById('legalTexto').innerHTML=d.x;document.getElementById('modalLegal').classList.add('abierto');}
 function cerrarLegal(){document.getElementById('modalLegal').classList.remove('abierto');}
-const notice = document.querySelector(".ndv-cookie");
-const storageKey = "ndv-cookie-choice-v2";
-
-try {
-  notice.hidden = ["accepted", "rejected"].includes(sessionStorage.getItem(storageKey));
-} catch {
-  notice.hidden = false;
-}
-
-notice.addEventListener("click", ({ target }) => {
-  if (!target.matches(".ndv-cookie-actions button")) return;
-  notice.hidden = true;
-  try {
-    sessionStorage.setItem(storageKey, target.value);
-  } catch {
-    // The notice remains dismissible when browser storage is disabled.
-  }
-});
 </script>
 <script>
 function abrirEjemplo() {
@@ -666,5 +637,20 @@ abrirEjemplo();
   },{passive:true});
 })();
 </script>
+<div class="ndv-analytics-footer">
+  <button type="button" data-analytics-settings hidden>Configurar cookies</button>
+  <span data-analytics-status role="status"></span>
+</div>
+<aside data-analytics-banner aria-label="Cookies de analítica" hidden>
+  <div>
+    <strong>Cookies de analítica</strong>
+    <p>Usamos Google Analytics para medir visitas si nos das permiso. <a href="cookies/">Política de cookies</a></p>
+  </div>
+  <div>
+    <button type="button" data-analytics-choice="accepted">Aceptar</button>
+    <button type="button" data-analytics-choice="rejected">Rechazar</button>
+  </div>
+</aside>
+<script src="assets/ndv-analytics.js" data-ga4="G-JKR09VVELG" defer></script>
 </body>
 </html>
