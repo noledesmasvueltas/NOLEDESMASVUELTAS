@@ -1,0 +1,25 @@
+# No le des vueltas
+
+> Análisis en español de búsquedas reales de psicología en Google: qué preguntan los pacientes sobre cada especialidad, qué dudas quedan sin cubrir y guías informativas basadas en fuentes sanitarias públicas.
+
+Este sitio ofrece informes gratuitos de demanda de búsqueda para consultas de psicología y una biblioteca de artículos informativos sobre ansiedad, fobias, infancia y salud. El contenido es divulgativo y no sustituye la atención de un profesional sanitario.
+
+## Páginas principales
+
+- [Inicio](https://noledesvueltas.com/): Informe gratuito de búsquedas reales de psicología por especialidad.
+- [Artículos](https://noledesvueltas.com/articulos/): Índice completo de guías organizadas por tema (ansiedad, conducción, infancia y salud).
+- [Política de cookies](https://noledesvueltas.com/cookies/): Información sobre almacenamiento en el navegador y privacidad técnica del sitio.
+
+## Artículos
+
+- [Ansiedad ante las oposiciones](https://noledesvueltas.com/articulos/ansiedad-oposiciones/): Cómo dividir el estudio, aprovechar los simulacros y poner una hora de cierre cuando el temario desborda.
+- [Miedo a las agujas en una analítica](https://noledesvueltas.com/articulos/miedo-agujas-analitica/): Qué decir al equipo sanitario antes de la extracción si sientes ansiedad o riesgo de mareo.
+- [Miedo a conducir después de un accidente](https://noledesvueltas.com/articulos/miedo-conducir-accidente/): Cómo identificar qué parte del trayecto se ha vuelto difícil y elegir apoyo para volver al volante.
+- [Miedo a conducir por autovía](https://noledesvueltas.com/articulos/miedo-conducir-autovia/): Cómo distinguir qué maniobra o tramo genera inquietud y valorar clases de reciclaje o apoyo psicológico.
+- [Miedo al dentista en niños](https://noledesvueltas.com/articulos/miedo-dentista-ninos/): Qué preguntar al menor y cómo coordinar con odontopediatría después de una mala experiencia.
+- [Miedo a dormir solo a los 12 años](https://noledesvueltas.com/articulos/miedo-dormir-solo-12-anos/): Cómo acompañar a preadolescentes con miedo nocturno y cuándo pedir orientación profesional.
+
+## Opcional
+
+- [Mapa del sitio](https://noledesvueltas.com/sitemap.xml): Listado XML de URLs indexables.
+- [Contacto](mailto:hola@noledesvueltas.com): Solicitud de informes gratuitos y consultas editoriales.
